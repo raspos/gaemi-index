@@ -1707,3 +1707,12 @@ table.tbl tbody tr.active-row {
 
 
 
+
+/* 서비스 띠·푸터: BOK워치 시리즈 형식 */
+.svc { overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; scrollbar-width: none; gap: 6px; border-bottom: 0; }
+.svc-l { font-weight: 400; margin-right: 2px; }
+.svc a { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.svc a:hover { text-decoration: none; border-color: var(--ink-3); }
+.svc a.svc-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.site-credit div + div { margin-top: 4px; }
+.site-credit .disclaimer { max-width: 900px; line-height: 1.5; margin-bottom: 6px; }

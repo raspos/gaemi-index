@@ -18,7 +18,7 @@
       return;
     }
     const mLabel = (T.measure && R.measures && R.measures[T.measure]) ? R.measures[T.measure].label : "개인 순매수 강도";
-    $("#bubbleLead").textContent = `${T.as_of} 기준 직전 5일 등락 ±5% 이상이면서 개인 강도 상위·하위 20%에 속한 종목(최대 160개). 세로축: ${mLabel}.`;
+    $("#bubbleLead").textContent = `${T.as_of} · 최근 5일 ±5% 이상 움직이고 개인 매매가 몰린 종목`;
     const list = st.filter === "all" ? T.bubbles : T.bubbles.filter((x) => x.trap === st.filter);
     const nonRatio = T.measure && (T.measure.startsWith("m_abs") || T.measure === "m_z60" || T.measure === "m_streak");
     if (!list.length) {
@@ -95,8 +95,8 @@
   }
 
   function render() {
-    $("#trapSub").textContent = `분석 ${R.sample.start} ~ ${R.sample.end_signal} · 실제 계좌의 매입단가와 보유 기간은 알 수 없으므로 수급과 직전 5일 주가 등락 조합으로 추정 분류했습니다.`;
-    $("#trapDef").textContent = (R.trap && R.trap.definition) || "";
+    $("#trapSub").textContent = "실제 매입단가는 알 수 없어, 주가 흐름과 개인 순매수 방향으로 추정한 분류입니다.";
+    $("#trapDef").textContent = "";
 
     G.seg($("#trapFilter"), [["all", "전체"], ["chase", "추격매수"], ["dip", "저가매수"], ["profit", "차익실현"], ["stoploss", "손절매"]], st.filter, (v) => { st.filter = v; drawBubbles(); });
     drawBubbles();

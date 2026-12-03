@@ -9,14 +9,13 @@
   <meta property="og:description" content="2010년 이후 코스피·코스닥 전 종목 개인 순매수와 이후 주가를 매일 검증합니다." />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="signal.css?v=20261203" />
+  <link rel="stylesheet" href="signal.css?v=20261203c" />
 </head>
 <body data-page="home">
   <main class="wrap">
     <section class="hero">
       <div class="kicker">GAEMI SIGNAL</div>
-      <h1>개미가 사면<br />하락 신호일까?</h1>
-      <p class="sub">대한민국 개인투자자의 매매는 주가의 미래를 얼마나 정확하게 설명할까. 실제 시장 데이터로 검증합니다.</p>
+      <h1>개미가 사면 하락 신호일까?</h1>
       <div class="asof" id="asof"></div>
     </section>
 
@@ -25,21 +24,17 @@
 
     <section class="blk">
       <h2>오늘의 GAEMI SIGNAL</h2>
-      <p class="lead" id="gaugeLead"></p>
       <div class="grid g2">
         <div class="card"><div class="gauge"><div id="gauge"></div><div class="read" id="gaugeRead"></div></div></div>
-        <div class="card"><h3>시장 개미 수급 점수 추이 (최근 2년)</h3><div class="chart" id="gaugeHist"></div></div>
+        <div class="card"><h3>최근 2년 추이</h3><div class="chart" id="gaugeHist"></div></div>
       </div>
     </section>
 
     <section class="blk">
       <h2>오늘 개미가 집중 매수한 종목</h2>
-      <p class="lead">거래대금 대비 개인 순매수 강도 상위 종목과, 과거에 비슷한 수급·주가·규모였던 사례들의 이후 성적입니다.</p>
       <div class="card scroll"><table class="tbl" id="topBuy"></table></div>
       <details class="more"><summary>표 읽는 법</summary>
-        <p>‘과거 유사 사례’는 같은 개인 강도 10분위 · 직전 20거래일 수익률 3분위 · 회전율 3분위 · 시가총액 3분위 · 시장(코스피/코스닥)에 속했던 2018년 이후 신호들입니다.
-        하락 확률은 이후 20거래일 주가가 떨어진 비율, 부진 확률은 같은 시장·규모 종목 평균보다 못한 비율입니다.
-        판정은 같은 조건에서 수급 정보만 뺀 비교 집단과의 차이를 다중검정 보정(540칸, BH-FDR 5%)한 결과입니다. 차이가 구분되지 않으면 ‘신호 없음’, 2018년 이후 사례가 300건 미만이면 ‘판단 유보’입니다.</p>
+        <p>유사 사례: 2018년 이후 개인 강도·직전 주가·회전율·규모·시장이 비슷했던 경우. 부진 확률: 같은 시장·규모 종목 평균보다 못한 비율. 판정: 수급만 뺀 비교 집단과 통계적으로 차이가 날 때만 표시.</p>
       </details>
     </section>
 
@@ -49,26 +44,25 @@
     </section>
 
     <section class="blk">
-      <h2>개인 vs 외국인 vs 기관 — 누구의 매수가 맞았나</h2>
-      <p class="lead">같은 방법(거래대금 대비 5일 순매수 상위 10% 종목, 다음 날 종가 매수, 20거래일 보유)으로 잰 성적입니다.</p>
+      <h2>개인 vs 외국인 vs 기관</h2>
       <div class="grid g3" id="investors"></div>
-      <div class="card" style="margin-top:14px"><h3>연도별: 각 주체 집중 매수 종목의 20거래일 초과수익</h3><div class="legend" id="invLegend"></div><div class="chart" id="invYears"></div></div>
+      <div class="card" style="margin-top:14px"><h3>집중 매수 종목의 연도별 성적</h3><div class="legend" id="invLegend"></div><div class="chart" id="invYears"></div></div>
     </section>
 
     <section class="blk">
       <h2>더 들어가 보기</h2>
       <div class="grid g4">
-        <a class="card" href="lab.html" style="text-decoration:none"><h3>SIGNAL LAB →</h3><div class="note">순매수 강도별 이후 수익률, 기간·국면·시장 바꿔 보기</div></a>
-        <a class="card" href="war.html" style="text-decoration:none"><h3>GAEMI WAR →</h3><div class="note">개인과 외국인·기관이 엇갈렸을 때 누가 이겼나</div></a>
-        <a class="card" href="trap.html" style="text-decoration:none"><h3>GAEMI TRAP →</h3><div class="note">추격매수·저가매수·차익실현·손절매형의 이후 성과</div></a>
-        <a class="card" href="stories.html" style="text-decoration:none"><h3>데이터 스토리 →</h3><div class="note">분석에서 자동으로 뽑은 기사 소재와 근거</div></a>
+        <a class="card link" href="lab.html"><h3>SIGNAL LAB →</h3><div class="note">순매수 강도별 이후 수익률</div></a>
+        <a class="card link" href="war.html"><h3>GAEMI WAR →</h3><div class="note">개인과 외국인·기관의 대결</div></a>
+        <a class="card link" href="trap.html"><h3>GAEMI TRAP →</h3><div class="note">매매 패턴별 이후 성과</div></a>
+        <a class="card link" href="stories.html"><h3>데이터 스토리 →</h3><div class="note">오늘의 기사 소재</div></a>
       </div>
     </section>
   </main>
-  <script src="data/signal_research.js?v=20261203"></script>
-  <script src="data/signal_today.js?v=20261203"></script>
-  <script src="data/signal_stories.js?v=20261203"></script>
-  <script src="signal.js?v=20261203"></script>
-  <script src="signal-home.js?v=20261203"></script>
+  <script src="data/signal_research.js?v=20261203c"></script>
+  <script src="data/signal_today.js?v=20261203c"></script>
+  <script src="data/signal_stories.js?v=20261203c"></script>
+  <script src="signal.js?v=20261203c"></script>
+  <script src="signal-home.js?v=20261203c"></script>
 </body>
 </html>

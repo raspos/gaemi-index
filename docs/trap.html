@@ -7,13 +7,13 @@
   <meta name="description" content="직전 주가 등락과 개인 순매수 방향의 4가지 조합별 이후 성과, 극단 급락·급등과 연속 순매수 일수 검증." />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="signal.css?v=20261203" />
+  <link rel="stylesheet" href="signal.css?v=20261203c" />
 </head>
 <body data-page="trap">
   <main class="wrap">
     <section class="hero" style="padding-bottom:6px">
       <div class="kicker">GAEMI TRAP</div>
-      <h1 style="font-size:clamp(26px,4.6vw,40px)">추격매수·저가매수·차익실현·손절매<br />— 어떤 패턴이 위험했나</h1>
+      <h1 style="font-size:clamp(26px,4.6vw,40px)">추격매수·저가매수·차익실현·손절매, 어떤 패턴이 위험했나</h1>
       <p class="sub" id="trapSub"></p>
     </section>
 
@@ -26,7 +26,7 @@
       <div class="card">
         <div class="legend" id="trapLegend"></div>
         <div class="chart" id="bubbleChart"></div>
-        <div class="note" id="bubbleNote" style="margin-top:8px"></div>
+        <div id="bubbleNote" hidden></div>
       </div>
       <div class="card scroll" style="margin-top:14px">
         <table class="tbl" id="bubbleTbl"></table>
@@ -48,18 +48,16 @@
 
     <section class="blk">
       <h2>극단 급락(−15% 이하) 저가매수 vs 극단 급등(+15% 이상) 추격</h2>
-      <p class="lead">직전 5거래일 −15% 이하 급락 종목 또는 +15% 이상 급등 종목 가운데 개미 집중 매수·매도 종목과 전체 급락·급등 종목 평균을 비교했습니다.</p>
       <div class="card">
         <div class="legend" id="dcLegend"></div>
         <div class="chart" id="dcChart"></div>
         <div class="scroll" style="margin-top:10px"><table class="tbl" id="dcTbl"></table></div>
-        <div class="note" style="margin-top:8px">급락·급등 종목은 거래정지·관리종목 지정·단기 변동성 위험이 커 실제 체결이 어렵거나 변동 폭이 클 수 있습니다.</div>
+        <details class="more"><summary>참고</summary><p>급락·급등 종목은 거래정지·관리종목 지정 위험이 커 실제 체결이 어려울 수 있습니다.</p></details>
       </div>
     </section>
 
     <section class="blk">
       <h2>연속 순매수·순매도 일수별 성과</h2>
-      <p class="lead">개인이 N일 연속 순매수(+) 또는 순매도(−)한 적격 종목의 다음 날 종가 진입 기준 초과수익입니다.</p>
       <div class="ctrls">
         <span><label>보유 기간</label><span class="seg" id="strH"></span></span>
       </div>
@@ -69,9 +67,9 @@
       </div>
     </section>
   </main>
-  <script src="data/signal_research.js?v=20261203"></script>
-  <script src="data/signal_today.js?v=20261203"></script>
-  <script src="signal.js?v=20261203"></script>
-  <script src="signal-trap.js?v=20261203"></script>
+  <script src="data/signal_research.js?v=20261203c"></script>
+  <script src="data/signal_today.js?v=20261203c"></script>
+  <script src="signal.js?v=20261203c"></script>
+  <script src="signal-trap.js?v=20261203c"></script>
 </body>
 </html>

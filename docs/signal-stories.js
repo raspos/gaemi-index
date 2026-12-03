@@ -28,13 +28,13 @@
         <div class="tag">${G.esc(x.tag)}</div>
         <h3>${G.esc(x.title)}</h3>
         ${paras}
-        <dl>
+        <details class="more"><summary>근거·한계</summary><dl>
           <dt>기간</dt><dd>${G.esc(x.period || "–")}</dd>
           <dt>표본</dt><dd>${G.esc(x.n || "–")}</dd>
           <dt>데이터 출처</dt><dd>${G.esc(x.data || "–")}</dd>
           <dt>산식·방법</dt><dd>${G.esc(x.formula || "–")}</dd>
           <dt>한계</dt><dd>${G.esc(x.limits || "–")}</dd>
-        </dl>
+        </dl></details>
         ${link ? `<div style="margin-top:8px;font-size:13px"><a href="${link[0]}">${link[1]}</a></div>` : ""}
       </article>`;
     }).join("");
@@ -46,7 +46,7 @@
       return;
     }
     const gen = S.generated_from || {};
-    $("#stSub").textContent = `전체 검증 판정: ${S.verdict} · ${S.stories.length}건 · 백테스트 ${gen.backtest || "–"} / 모형 ${gen.model || "–"}${T ? " / 오늘 신호 " + T.as_of : ""}.`;
+    $("#stSub").textContent = `${T ? T.as_of + " 기준 · " : ""}${S.stories.length}건`;
     const tags = [["all", `전체 (${S.stories.length})`]].concat(
       Array.from(new Set(S.stories.map((x) => x.tag))).map((t) => [t, t])
     );

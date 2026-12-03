@@ -19,12 +19,12 @@
     const vals = items.map((d) => d.value).filter((v) => v != null);
     G.bars($("#decChart"), items, { h: 280, base, fmt: (v, d) => fmt(v, d), min: isP ? Math.min(...vals) - 0.01 : undefined, max: isP ? Math.max(...vals) + 0.01 : undefined });
     const top = decs[9], bot = decs[0];
-    $("#decNote").innerHTML = `${lab}: 개미 집중 매수(10분위) <b>${fmt(top[st.metric], 2)}</b> vs 집중 매도(1분위) <b>${fmt(bot[st.metric], 2)}</b> · 보유 ${st.h}거래일 · 10분위 표본 ${G.num(top.n)}건. 막대 위 선은 95% 신뢰구간(날짜 간 자기상관 보정).`;
+    $("#decNote").innerHTML = `집중 매수 <b>${fmt(top[st.metric], 2)}</b> · 집중 매도 <b>${fmt(bot[st.metric], 2)}</b>`;
   }
 
   function render() {
     const P = R.primary, ind20 = X.ind.horizons["20"], C = col();
-    $("#labSub").textContent = `${R.sample.start} ~ ${R.sample.end_signal} · 하루 평균 ${G.num(R.sample.eligible_per_day_median)}개 종목 · 종목-일 ${G.num(R.sample.eligible_stock_days)}건 · 상장폐지 종목 포함`;
+    $("#labSub").textContent = `${R.sample.start.slice(0, 4)}~${R.sample.end_signal.slice(0, 4)} · 코스피·코스닥 전 종목(상장폐지 포함)`;
     G.seg($("#cPeriod"), [["all", "전체"], ["p2010s", "2010~19"], ["covid", "동학개미"], ["p2022", "2022~"]], st.period, (v) => { st.period = v; decChart(); });
     G.seg($("#cRegime"), [["all", "전체"], ["up", "상승장"], ["down", "하락장"]], st.regime, (v) => { st.regime = v; decChart(); });
     G.seg($("#cMarket"), [["all", "전체"], ["kospi", "코스피"], ["kosdaq", "코스닥"]], st.market, (v) => { st.market = v; decChart(); });

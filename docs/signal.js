@@ -28,27 +28,43 @@
   else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
   G.css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
-  // 내비
+  // 내비 (BOK워치 시리즈 형식: 서비스 띠 → 브랜드 헤더 → 영역별 탭)
   G.nav = function (active) {
-    const tabs = [
-      ["index.html", "오늘의 신호", "home"], ["lab.html", "SIGNAL LAB", "lab"], ["war.html", "GAEMI WAR", "war"],
-      ["trap.html", "GAEMI TRAP", "trap"], ["stories.html", "데이터 스토리", "stories"], ["gaemi50.html", "GAEMI 50 지수", "g50"],
-      ["method.html", "방법론", "method"],
+    const groups = [
+      ["GAEMI SIGNAL", [["index.html", "오늘의 신호", "home"]]],
+      ["GAEMI ARENA", [["war.html", "GAEMI WAR", "war"], ["trap.html", "GAEMI TRAP", "trap"], ["gaemi50.html", "GAEMI 50 지수", "g50"]]],
+      ["GAEMI LAB", [["lab.html", "SIGNAL LAB", "lab"], ["stories.html", "데이터 스토리", "stories"], ["method.html", "방법·검증", "method"]]],
     ];
+    const tabs = groups.map(([area, items]) => `<span class="area" aria-hidden="true">${area}</span>` +
+      items.map(([h, l, k]) => `<a class="tab${k === active ? " on" : ""}" href="${h}"${k === active ? ' aria-current="page"' : ""}>${l}</a>`).join("")).join("");
     const html = `
-    <nav class="svc" aria-label="DataBrew 서비스 전환">
-      <span class="svc-l">DataBrew</span>
-      <a href="https://databrew.co.kr/" rel="noopener">허브 ↗</a>
-      <a class="on" href="./">개미 지수 · GAEMI SIGNAL</a>
-      <a href="https://bokwatch.pages.dev/" rel="noopener">BOK워치 ↗</a>
-      <a href="https://raspos.github.io/fx-odds/" rel="noopener">FX워치 ↗</a>
+    <nav class="svc" aria-label="서비스 전환">
+      <span class="svc-l">서비스</span>
+      <a class="svc-on" href="./" aria-current="page">개미 지수 · 개미는 역지표일까</a>
+      <a href="https://bokwatch.pages.dev/" rel="noopener">BOK워치 · 금통위 금리 결정 ↗</a>
+      <a href="https://raspos.github.io/fx-odds/" rel="noopener">FX워치 · 환율의 확률과 압력 ↗</a>
+      <a href="https://debtwatch.pages.dev/" rel="noopener">DEBT워치 · 빚과 차환압력 ↗</a>
+      <a href="https://aptwatch.pages.dev/" rel="noopener">APT워치 · 서울 아파트 시장심리 ↗</a>
     </nav>
-    <div class="nav"><div class="wrap">
-      <a class="brand" href="./"><img src="logo.svg" alt="" width="26" height="26"/><span>개미 지수 <small>GAEMI SIGNAL</small></span></a>
-      ${tabs.map(([h, l, k]) => `<a class="tab ${k === active ? "on" : ""}" href="${h}" ${k === active ? 'aria-current="page"' : ""}>${l}</a>`).join("")}
-      <span class="sp"></span><button type="button" id="gsTheme" aria-label="화면 테마 전환">테마</button>
-    </div></div>`;
+    <header class="top">
+      <a class="brand" href="./" title="처음 화면으로">
+        <img class="logo" src="logo.svg" alt="" width="40" height="40">
+        <div class="brand-text"><h1>개미 지수</h1><span class="en">GAEMI SIGNAL</span></div>
+      </a>
+      <div class="meta" id="gsMeta"></div>
+      <div class="tools">
+        <button id="gsCopy" type="button">링크 복사</button>
+        <button id="gsTheme" type="button" aria-label="화면 테마 전환">테마</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="화면 이동">${tabs}</nav>`;
     document.body.insertAdjacentHTML("afterbegin", html);
+    const T = window.SIGNAL_TODAY;
+    if (T && T.as_of) $("#gsMeta").innerHTML = `기준일 <b>${T.as_of}</b> · 매일 장 마감 뒤 갱신`;
+    $("#gsCopy").onclick = () => {
+      const done = () => { $("#gsCopy").textContent = "복사됨"; setTimeout(() => { $("#gsCopy").textContent = "링크 복사"; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, done); else done();
+    };
     $("#gsTheme").onclick = () => {
       const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", cur);
@@ -58,11 +74,11 @@
   };
   G.footer = function () {
     const R = window.SIGNAL_RESEARCH, T = window.SIGNAL_TODAY;
-    document.body.insertAdjacentHTML("beforeend", `<footer class="ft"><div class="wrap">
-      <div>데이터: 네이버 증권 투자자별 매매동향(KRX·NXT), FinanceData/marcap(KRX 일별 시세·시가총액), FinanceDataReader(업종·지수).
-      분석 기간 ${R ? R.sample.start + " ~ " + R.sample.end_signal : "–"}${T ? " · 오늘 신호 기준일 " + T.as_of : ""}.</div>
-      <div style="margin-top:6px">투자 권유가 아닙니다. 과거 통계는 미래 수익을 보장하지 않습니다. · <a href="method.html">방법론·출처·한계</a> · <a href="https://github.com/raspos/gaemi-index" rel="noopener">GitHub</a> · DataBrew</div>
-    </div></footer>`);
+    document.body.insertAdjacentHTML("beforeend", `<footer class="foot">
+      <div>개미 지수 · 데이터: 네이버 증권 투자자별 매매동향, FinanceData/marcap, FinanceDataReader${R ? " · 분석 " + R.sample.start.slice(0, 4) + "~" + R.sample.end_signal.slice(0, 4) : ""}${T ? " · 기준일 " + T.as_of : ""} · <a href="method.html">방법·검증</a></div>
+      <div class="disclaimer">면책: 이 사이트의 신호·통계는 공개 시세와 투자자별 매매동향을 바탕으로 한 과거 데이터 분석이며, 투자 자문이나 특정 종목의 매수·매도 권유가 아닙니다. 과거 성과는 미래 수익을 보장하지 않습니다. 수치의 정확성·완전성·적시성을 보장하지 않으며, 원자료 제공처의 수정에 따라 값이 달라질 수 있습니다. 이 정보를 이용하거나 해석해 내린 판단과 그 결과의 책임은 전적으로 이용자에게 있으며, 운영자는 이로 인해 생긴 손해에 책임지지 않습니다.</div>
+      <div>© 2026 <a href="https://databrew.co.kr/" target="_blank" rel="noopener noreferrer">databrew</a> · 이 사이트에는 추후 광고가 게재될 수 있습니다.</div>
+    </footer>`);
   };
 
   // 툴팁

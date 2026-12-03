@@ -67,7 +67,7 @@
       $("#todayWarTbl").innerHTML = "";
       return;
     }
-    $("#todayWarLead").textContent = `${T.as_of} 장 마감 기준 당일 순매수 강도 순위가 엇갈린 상위 종목과 과거 유사 사례 성적.`;
+    $("#todayWarLead").textContent = `${T.as_of} 장 마감 기준`;
     const rows = T.war[st.pair] || [];
     if (!rows.length) {
       $("#todayWarTbl").innerHTML = `<tbody><tr><td class="l mut" style="padding:14px">해당 조건의 종목이 없습니다.</td></tr></tbody>`;
@@ -86,8 +86,8 @@
 
   function render() {
     const C = col(), X = R.extra.by_investor;
-    $("#warSub").textContent = `분석 ${R.sample.start} ~ ${R.sample.end_signal} · 종목-일 ${G.num(R.sample.eligible_stock_days)}건 · 세 주체 순매수 합이 약 0이라 외국인·기관 결과는 개인의 거울상에 가깝다.`;
-    $("#warDef").textContent = (R.war && R.war.definition) || "";
+    $("#warSub").textContent = `${R.sample.start.slice(0, 4)}~${R.sample.end_signal.slice(0, 4)} · 다음 날 종가 매수 기준`;
+    $("#warDef").textContent = "개인이 강하게 사고 상대가 강하게 판 종목(또는 반대)의 이후 성적.";
     G.seg($("#warH"), [["5", "5거래일"], ["20", "20거래일"], ["60", "60거래일"]], st.h, (v) => { st.h = v; drawWar(); });
     drawWar();
 

@@ -7,19 +7,19 @@
   <meta name="description" content="개인 순매수 강도별 이후 하락 확률·초과수익, 보유 기간·연도·국면·규모별 차이와 통계 검정." />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="signal.css?v=20261203" />
+  <link rel="stylesheet" href="signal.css?v=20261203c" />
 </head>
 <body data-page="lab">
   <main class="wrap">
     <section class="hero" style="padding-bottom:6px">
       <div class="kicker">SIGNAL LAB</div>
-      <h1 style="font-size:clamp(26px,4.6vw,40px)">개미가 많이 산 종목은<br />그 뒤 어떻게 됐나</h1>
+      <h1 style="font-size:clamp(26px,4.6vw,40px)">개미가 많이 산 종목은 그 뒤 어떻게 됐나</h1>
       <p class="sub" id="labSub"></p>
     </section>
 
     <section class="blk">
       <h2>순매수 강도별 이후 성과</h2>
-      <p class="lead">매일 개인 순매수 강도(5일 순매수대금 ÷ 거래대금)로 종목을 10개 묶음으로 나눈 뒤, 다음 날 종가에 샀다고 보고 이후 성과를 쟀습니다. 오른쪽일수록 개미가 많이 산 종목.</p>
+      <p class="lead">오른쪽일수록 개미가 많이 산 종목입니다.</p>
       <div class="ctrls">
         <span><label>기간</label><span class="seg" id="cPeriod"></span></span>
         <span><label>국면</label><span class="seg" id="cRegime"></span></span>
@@ -32,22 +32,20 @@
 
     <section class="blk">
       <h2>어느 쪽 효과인가 — 산 종목이 올랐나, 판 종목이 부진했나</h2>
-      <p class="lead">같은 시장·같은 시가총액 종목 평균과 비교한 절대 성과, 그리고 회전율이 비슷한 종목끼리 맞춰 본 결과입니다.</p>
       <div class="grid g4" id="buySell"></div>
       <details class="more"><summary>왜 회전율을 맞추나</summary><p id="turnNote"></p></details>
     </section>
 
     <section class="blk">
       <h2>효과는 언제 나타나나 — 보유 기간별</h2>
-      <p class="lead">개인·외국인·기관 각각 집중 매수(상위 10%) − 집중 매도(하위 10%) 종목의 누적 초과수익 차이.</p>
       <div class="card"><div class="legend" id="hLegend"></div><div class="chart" id="hChart"></div><div class="scroll"><table class="tbl" id="incTbl" style="margin-top:8px"></table></div></div>
     </section>
 
     <section class="blk">
       <h2>이미 떨어진 종목을 사서 생긴 효과일까</h2>
-      <p class="lead">직전 수익률·시가총액·거래대금·회전율·변동성·업종, 외국인·기관 수급을 함께 넣은 횡단면 회귀(Fama–MacBeth)와, 직전 20일 수익률이 비슷한 종목끼리 다시 나눈 결과입니다.</p>
+      <p class="lead">직전 주가 흐름·규모·회전율·업종이 같아도 차이가 남는지 봤습니다.</p>
       <div class="grid g2">
-        <div class="card scroll"><h3>20거래일 초과수익 회귀 계수</h3><table class="tbl" id="fmTbl"></table><div class="note">계수 = 해당 변수가 최하위에서 최상위로 갈 때의 20거래일 초과수익 차이. * 5%, ** 1% 유의.</div></div>
+        <div class="card scroll"><h3>20거래일 초과수익 회귀 계수</h3><table class="tbl" id="fmTbl"></table><details class="more"><summary>참고</summary><p>계수 = 해당 변수가 최하위에서 최상위로 갈 때의 20거래일 초과수익 차이(Fama–MacBeth, 업종 고정효과). * 5%, ** 1% 유의.</p></details></div>
         <div class="card"><h3>직전 20일 수익률 5분위 안에서의 상위−하위 차이</h3><div class="chart" id="dsChart"></div></div>
       </div>
     </section>
@@ -77,17 +75,17 @@
         <div class="card scroll"><h3>강건성 점검 (개인, 20거래일)</h3><table class="tbl" id="robTbl"></table></div>
         <div class="card"><h3>표본 외 검증 — 과거의 관계가 최근에도 재현되나</h3><table class="tbl" id="oosTbl"></table><div class="chart" id="rollChart" style="margin-top:8px"></div></div>
       </div>
-      <div class="card scroll" style="margin-top:14px"><h3>종목 신호 모형의 표본 외 성적 (매일 갱신 확장 창)</h3><table class="tbl" id="wfTbl"></table><div class="note" id="wfNote"></div></div>
+      <div class="card scroll" style="margin-top:14px"><h3>종목 신호 모형의 표본 외 성적 (매일 갱신 확장 창)</h3><table class="tbl" id="wfTbl"></table><details class="more"><summary>참고</summary><p id="wfNote"></p></details></div>
     </section>
 
     <section class="blk">
       <h2>순매수 강도를 재는 방법에 따라 달라지나</h2>
-      <div class="card scroll"><table class="tbl" id="msTbl"></table><div class="note">값 = 상위 10% − 하위 10% 초과수익 차이(t). q = 다중검정(BH-FDR) 보정. 1차 검정(5일·거래대금 대비·20일)은 사전 등록.</div></div>
+      <div class="card scroll"><table class="tbl" id="msTbl"></table><details class="more"><summary>참고</summary><p>값 = 상위 10% − 하위 10% 초과수익 차이(t). q = 다중검정(BH-FDR) 보정. 5일·거래대금 대비·20일은 사전 등록한 1차 검정.</p></details></div>
     </section>
 
     <section class="blk">
       <h2>업종별 차이</h2>
-      <p class="lead">개인 강도 상위 10% 종목의 20거래일 초과수익(업종 현재 분류 기준, 표본 3,000건 이상 업종).</p>
+      <p class="lead">개미 집중 매수 종목의 이후 20일 초과수익.</p>
       <div class="card"><div class="chart" id="indChart"></div></div>
     </section>
 
@@ -102,8 +100,8 @@
       </div>
     </section>
   </main>
-  <script src="data/signal_research.js?v=20261203"></script>
-  <script src="signal.js?v=20261203"></script>
-  <script src="signal-lab.js?v=20261203"></script>
+  <script src="data/signal_research.js?v=20261203c"></script>
+  <script src="signal.js?v=20261203c"></script>
+  <script src="signal-lab.js?v=20261203c"></script>
 </body>
 </html>
