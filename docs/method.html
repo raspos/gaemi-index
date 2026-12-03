@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>방법론·출처·한계 — GAEMI SIGNAL | 개미 지수</title>
+  <meta name="description" content="GAEMI SIGNAL 데이터 출처, 수익률 정제·상장폐지 처리 규칙, 사전 등록 1차 검정, 다중검정·모형 규칙, 알려진 한계와 재현 방법." />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="signal.css?v=20261203" />
+</head>
+<body data-page="method">
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:6px">
+      <div class="kicker">METHODOLOGY</div>
+      <h1 style="font-size:clamp(26px,4.6vw,40px)">출처·처리 규칙·사전 등록·한계</h1>
+      <p class="sub" id="mSub"></p>
+    </section>
+
+    <section class="blk">
+      <h2>1. 데이터 출처와 유니버스·적격 조건</h2>
+      <div class="card scroll">
+        <table class="tbl">
+          <thead><tr><th class="l">자료</th><th class="l">출처</th><th class="l">범위와 특징</th></tr></thead>
+          <tbody>
+            <tr><td class="l"><b>일별 투자자 순매수 수량</b></td><td class="l">네이버 증권 투자자별 매매동향 API (KRX·NXT 분리)</td><td class="l" style="white-space:normal">2005년부터 제공, 상장폐지 종목 포함. 연구 패널 수급 관측률 99.99%</td></tr>
+            <tr><td class="l"><b>일별 시세·시가총액</b></td><td class="l">FinanceData/marcap (GitHub, 2009~2026)</td><td class="l" style="white-space:normal">수정 등락률·거래대금·시가총액, 상장폐지 종목 포함(생존편향 제거)</td></tr>
+            <tr><td class="l"><b>업종·시장 지수</b></td><td class="l">FinanceDataReader (KRX-DESC·KRX-DELISTING·KS11·KQ11)</td><td class="l" style="white-space:normal">종목별 업종 분류(현재 분류 소급 적용 한계) 및 코스피·코스닥 지수</td></tr>
+            <tr><td class="l"><b>일일 최신 신호 업데이트</b></td><td class="l">GAEMI INDEX 영속 샤드 원장 (KRX·NXT 개인)</td><td class="l" style="white-space:normal">매일 장 마감 후 갱신. 외국인·기관은 KRX 기준, 거래대금은 수량×종가 추정</td></tr>
+          </tbody>
+        </table>
+        <div class="note" id="univNote" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>2. 수익률 정제·상장폐지·진입 시점 처리</h2>
+      <div class="card">
+        <ul style="margin:0;padding-left:18px;color:var(--ink-2);line-height:1.7">
+          <li><b>가격제한폭 초과 수익률 정제:</b> 2015-06-15 이전 ±15%, 이후 ±30%를 넘는 등락률 가운데 수정 등락률과 원가격 수익률이 일치하면 정리매매 등 실제 가격 변동으로 보고 유지하고, 기준가 오류만 원가격 수익률 대체 또는 결측 처리합니다.</li>
+          <li><b>거래정지일(거래량 0):</b> 해당일 수익률은 0으로 두되, 신호일·다음 날 거래량이 0이면 진입·청산 불가로 적격 표본에서 제외합니다.</li>
+          <li><b>상장폐지 후 처리:</b> 마지막 거래(정리매매 포함) 이후에는 현금화(수익률 0)로 처리하며, 별도로 정리매매 거래가 없던 비자발적 상장폐지 종목을 −100%로 둔 최악 가정 민감도를 함께 산출합니다.</li>
+          <li><b>진입 시점:</b> 신호일 t의 투자자별 순매수는 장 마감 뒤 공개되므로 보수적으로 <b>t+1 종가 진입 → t+1+h 종가 청산</b>으로 계산합니다.</li>
+        </ul>
+        <div class="scroll" style="margin-top:12px"><table class="tbl" id="sensTbl"></table></div>
+        <div class="note" id="costNote" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>3. 사전 등록 1차 검정</h2>
+      <p class="lead">결과를 보고 유리한 기준을 고르는 일을 막기 위해 원자료 수집 중 1차 검정 기준 하나를 먼저 고정했습니다. 원문: <a href="signal-preregistration.md">docs/signal-preregistration.md</a></p>
+      <div class="card scroll">
+        <table class="tbl">
+          <thead><tr><th class="l">항목</th><th class="l">고정 기준</th></tr></thead>
+          <tbody>
+            <tr><td class="l">강도 산식</td><td class="l" style="white-space:normal">개인 5거래일 누적 순매수대금 ÷ 같은 기간 거래대금 (KRX, 2025-03 이후 KRX+NXT)</td></tr>
+            <tr><td class="l">비교·분류</td><td class="l" style="white-space:normal">매일 적격 종목을 강도 10분위로 나눈 뒤 최상위 10% − 최하위 10% 초과수익 차이</td></tr>
+            <tr><td class="l">진입·보유</td><td class="l">t+1 종가 진입, 20거래일 보유 (t+1 → t+21 종가)</td></tr>
+            <tr><td class="l">초과수익 기준</td><td class="l" style="white-space:normal">같은 날 같은 시장(코스피/코스닥) × 시가총액 5분위 적격 종목 평균 대비</td></tr>
+            <tr><td class="l">유의성 검정</td><td class="l" style="white-space:normal">날짜별 포트폴리오 평균 시계열에 Newey–West 표준오차(시차 20), 양측 5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>4. 통계 검정·회전율 통제·종목 신호 모형</h2>
+      <div class="card" id="modelSpec"></div>
+    </section>
+
+    <section class="blk">
+      <h2>5. 알려진 한계</h2>
+      <div class="card">
+        <ul style="margin:0;padding-left:18px;color:var(--ink-2);line-height:1.75">
+          <li><b>순매수대금은 추정값입니다.</b> 일별 순매수 수량에 종가(NXT는 NXT 종가)를 곱해 추정했으며, 실제 장중 체결가·개인 계좌별 매입단가·보유 기간은 알 수 없습니다.</li>
+          <li><b>업종은 현재 분류 기준입니다.</b> KRX-DESC / KRX-DELISTING의 최근 분류를 과거 패널에도 소급 적용했으므로 과거 시점 업종 이동이 반영되지 않습니다.</li>
+          <li><b>상장폐지·합병 손실 일부 누락 가능:</b> 정리매매 가격은 반영되고 거래 없이 폐지된 비자발적 상장폐지는 최악 가정 민감도로 따로 점검했으나, 합병 대가 등은 반영하지 못했습니다.</li>
+          <li><b>거래비용을 빼지 않았습니다.</b> 수수료와 증권거래세를 합친 왕복 약 0.3% 비용을 고려하면 20거래일 롱 전략 초과수익의 상당 부분이 줄어듭니다.</li>
+          <li><b>하위 종목 매도(숏) 전략은 현실 실행이 어렵습니다.</b> 국내 개인 공매도 제약 때문입니다.</li>
+          <li><b>외국인·기관 결과는 개인과 독립이 아닙니다.</b> 세 투자 주체의 순매수 합이 약 0이므로 외국인·기관 성과는 개인 결과의 거울상에 가깝습니다.</li>
+          <li><b>최근 구간 약화 및 산식 의존성:</b> 1차 검정의 초과수익 우위는 거래대금 대비 산식에서 크게 나타나며 시총 대비·60일 표준화 점수는 약하거나 0에 가깝고, 2023년 이후 최근 구간에서는 통계적으로 구분되지 않을 만큼 줄었습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>6. 재현 순서와 데이터 내려받기</h2>
+      <div class="card">
+        <pre style="margin:0 0 12px;padding:12px;background:var(--surface-2);border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.6">python scripts/signal/collect_history.py    # 네이버 수급 2009-11~ 수집
+python scripts/signal/build_panel.py        # marcap + 네이버 패널 구축
+python scripts/signal/features.py           # 신호·통제변수·선행수익률 산출
+python scripts/signal/backtest.py           # 본 백테스트 및 다중검정
+python scripts/signal/backtest_extra.py     # 매수/매도 분리·회전율 맞춤·OOS
+python scripts/signal/signal_model.py       # 540칸 조회표·워크포워드·게이지
+python scripts/signal/build_signal_daily.py # 영속 원장 기반 오늘 신호 생성
+python scripts/signal/build_web_bundle.py   # 웹 묶음·스토리·CSV 생성</pre>
+        <div class="dl">
+          <a href="data/downloads/signal_deciles_by_measure.csv" download>산식·보유기간·10분위 (CSV)</a>
+          <a href="data/downloads/primary_spread_by_year.csv" download>연도별 1차 검정 (CSV)</a>
+          <a href="data/downloads/conditions_36cells.csv" download>36개 조건 탐색 (CSV)</a>
+          <a href="data/downloads/multiple_testing.csv" download>다중검정 목록 (CSV)</a>
+          <a href="data/downloads/market_gauge_history.csv" download>시장 게이지 (CSV)</a>
+          <a href="data/downloads/today_top_buy.csv" download>오늘 집중 매수 (CSV)</a>
+          <a href="https://github.com/raspos/gaemi-index" rel="noopener">GitHub 저장소 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="data/signal_research.js?v=20261203"></script>
+  <script src="data/signal_today.js?v=20261203"></script>
+  <script src="signal.js?v=20261203"></script>
+  <script src="signal-method.js?v=20261203"></script>
+</body>
+</html>

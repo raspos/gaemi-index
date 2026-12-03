@@ -3,3 +3,6 @@ __pycache__/
 .env
 .DS_Store
 data/daily_investor_trades.parquet
+
+# GAEMI SIGNAL 연구용 원자료(대용량, 재현 스크립트로 재수집)
+data/signal_raw/

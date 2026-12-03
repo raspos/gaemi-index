@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>데이터 스토리 — GAEMI SIGNAL | 개미 지수</title>
+  <meta name="description" content="2010년 이후 개인 순매수 실증 분석과 오늘의 수급 데이터에서 자동으로 추출한 검증 스토리." />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="signal.css?v=20261203" />
+</head>
+<body data-page="stories">
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:6px">
+      <div class="kicker">DATA STORIES</div>
+      <h1 style="font-size:clamp(26px,4.6vw,40px)">데이터에서 뽑은 검증 스토리</h1>
+      <p class="sub" id="stSub"></p>
+    </section>
+
+    <section class="blk" style="padding-top:14px">
+      <div class="ctrls">
+        <span><label>분류</label><span class="seg" id="stFilter"></span></span>
+      </div>
+      <div id="stList"></div>
+    </section>
+
+    <section class="blk">
+      <h2>분석 데이터 내려받기</h2>
+      <div class="card dl">
+        <a href="data/downloads/signal_deciles_by_measure.csv" download>산식·보유기간·10분위별 성과 (CSV)</a>
+        <a href="data/downloads/primary_spread_by_year.csv" download>연도별 1차 검정 (CSV)</a>
+        <a href="data/downloads/conditions_36cells.csv" download>36개 조건 탐색 (CSV)</a>
+        <a href="data/downloads/multiple_testing.csv" download>다중검정 목록 (CSV)</a>
+        <a href="data/downloads/market_gauge_history.csv" download>시장 게이지 일별 (CSV)</a>
+        <a href="data/downloads/today_top_buy.csv" download>오늘 집중 매수 상위 (CSV)</a>
+      </div>
+    </section>
+  </main>
+  <script src="data/signal_research.js?v=20261203"></script>
+  <script src="data/signal_today.js?v=20261203"></script>
+  <script src="data/signal_stories.js?v=20261203"></script>
+  <script src="signal.js?v=20261203"></script>
+  <script src="signal-stories.js?v=20261203"></script>
+</body>
+</html>
