@@ -32,7 +32,7 @@
   G.nav = function (active) {
     const groups = [
       ["GAEMI SIGNAL", [["index.html", "오늘의 신호", "home"]]],
-      ["GAEMI ARENA", [["war.html", "GAEMI WAR", "war"], ["trap.html", "GAEMI TRAP", "trap"], ["gaemi50.html", "GAEMI 50 지수", "g50"]]],
+      ["GAEMI ARENA", [["war.html", "GAEMI WAR", "war"], ["trap.html", "GAEMI TRAP", "trap"]]],
       ["GAEMI LAB", [["lab.html", "SIGNAL LAB", "lab"], ["stories.html", "데이터 스토리", "stories"], ["method.html", "방법·검증", "method"]]],
     ];
     const tabs = groups.map(([area, items]) => `<span class="area" aria-hidden="true">${area}</span>` +
