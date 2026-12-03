@@ -78,6 +78,11 @@ jobs:
         run: |
           python scripts/fetch_gaemi_news.py || true
 
+      - name: Step 9-1b. Update GAEMI SIGNAL daily data & web bundles
+        run: |
+          python scripts/signal/build_signal_daily.py
+          python scripts/signal/build_web_bundle.py
+
       - name: Step 9-2. Assemble final web bundles (no duplicate backtest)
         run: |
           python scripts/build_phase2_analytics.py --bundle-only
@@ -90,6 +95,6 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/ledger_shards/*.parquet data/*.csv data/*.json data/*.parquet docs/data/*
+          git add data/ledger_shards/*.parquet data/*.csv data/*.json data/*.parquet data/signal/* docs/data/* docs/data/downloads/*
           git diff --staged --quiet || git commit -m "chore(data): auto-update GAEMI 50 PURE ledger & index ($(date +'%Y-%m-%d %H:%M'))"
           git push

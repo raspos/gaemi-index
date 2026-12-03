@@ -1,0 +1,1824 @@
+{
+ "generated_at": "2026-12-03 19:36",
+ "alpha_shrink": 200.0,
+ "cells": "개인 강도 10분위 × 직전 20일 수익률 3분위 × 회전율 3분위 × 시총 3분위(시장 내 5분위 1-2/3/4-5) × 시장 = 540칸",
+ "control_cells": "직전 20일 수익률 3분위 × 회전율 3분위 × 시총 3분위 × 시장 = 54칸 (수급 정보 없음)",
+ "table_window": "조회표(실서비스 확률·판정)는 2018-01 이후 신호만 사용 — 효과가 약해진 최근 시장을 반영",
+ "measure_comparison_h20_under": {
+  "m_amt5": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24193,
+   "skill_vs_ctrl_pct": 0.047,
+   "skill_vs_base_pct": 0.439,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": 3.92,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": 0.06,
+    "2014": 0.059,
+    "2015": 0.005,
+    "2016": 0.095,
+    "2017": 0.098,
+    "2018": 0.055,
+    "2019": 0.086,
+    "2020": 0.054,
+    "2021": 0.057,
+    "2022": 0.021,
+    "2023": 0.038,
+    "2024": -0.017,
+    "2025": -0.016,
+    "2026": 0.077
+   },
+   "years_positive": 12,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 160678,
+     "pred": 0.4871,
+     "actual": 0.5192
+    },
+    {
+     "bin": "50~60%",
+     "n": 4355344,
+     "pred": 0.5582,
+     "actual": 0.5716
+    },
+    {
+     "bin": "60~70%",
+     "n": 1337753,
+     "pred": 0.6266,
+     "actual": 0.6332
+    },
+    {
+     "bin": "70~80%",
+     "n": 59,
+     "pred": 0.7041,
+     "actual": 0.6271
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_abs1": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24205,
+   "skill_vs_ctrl_pct": -0.002,
+   "skill_vs_base_pct": 0.39,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": -0.5,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": 0.009,
+    "2014": 0.007,
+    "2015": 0.004,
+    "2016": 0.005,
+    "2017": 0.014,
+    "2018": -0.045,
+    "2019": 0.004,
+    "2020": 0.024,
+    "2021": -0.003,
+    "2022": -0.015,
+    "2023": 0.016,
+    "2024": -0.048,
+    "2025": -0.004,
+    "2026": 0.006
+   },
+   "years_positive": 9,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 79136,
+     "pred": 0.488,
+     "actual": 0.519
+    },
+    {
+     "bin": "50~60%",
+     "n": 4575547,
+     "pred": 0.5597,
+     "actual": 0.5727
+    },
+    {
+     "bin": "60~70%",
+     "n": 1199151,
+     "pred": 0.6238,
+     "actual": 0.6326
+    },
+    {
+     "bin": "70~80%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_abs5": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24203,
+   "skill_vs_ctrl_pct": 0.003,
+   "skill_vs_base_pct": 0.395,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": 0.52,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": -0.012,
+    "2014": 0.005,
+    "2015": 0.041,
+    "2016": 0.018,
+    "2017": 0.018,
+    "2018": 0.006,
+    "2019": 0.027,
+    "2020": 0.039,
+    "2021": -0.03,
+    "2022": -0.03,
+    "2023": 0.017,
+    "2024": -0.062,
+    "2025": -0.022,
+    "2026": 0.039
+   },
+   "years_positive": 9,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 122479,
+     "pred": 0.4852,
+     "actual": 0.5195
+    },
+    {
+     "bin": "50~60%",
+     "n": 4419087,
+     "pred": 0.5591,
+     "actual": 0.5721
+    },
+    {
+     "bin": "60~70%",
+     "n": 1312047,
+     "pred": 0.6233,
+     "actual": 0.6312
+    },
+    {
+     "bin": "70~80%",
+     "n": 221,
+     "pred": 0.7046,
+     "actual": 0.6154
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_mcap1": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24206,
+   "skill_vs_ctrl_pct": -0.008,
+   "skill_vs_base_pct": 0.384,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": -1.88,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": 0.013,
+    "2014": 0.015,
+    "2015": -0.02,
+    "2016": 0.017,
+    "2017": -0.009,
+    "2018": -0.04,
+    "2019": -0.008,
+    "2020": -0.009,
+    "2021": 0.0,
+    "2022": -0.027,
+    "2023": 0.002,
+    "2024": -0.026,
+    "2025": -0.007,
+    "2026": -0.003
+   },
+   "years_positive": 5,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 78232,
+     "pred": 0.4883,
+     "actual": 0.5213
+    },
+    {
+     "bin": "50~60%",
+     "n": 4552119,
+     "pred": 0.5597,
+     "actual": 0.5725
+    },
+    {
+     "bin": "60~70%",
+     "n": 1223483,
+     "pred": 0.6232,
+     "actual": 0.6318
+    },
+    {
+     "bin": "70~80%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_mcap5": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24205,
+   "skill_vs_ctrl_pct": -0.004,
+   "skill_vs_base_pct": 0.388,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": -0.3,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": -0.013,
+    "2014": 0.027,
+    "2015": 0.003,
+    "2016": 0.039,
+    "2017": -0.004,
+    "2018": 0.008,
+    "2019": 0.03,
+    "2020": 0.003,
+    "2021": -0.018,
+    "2022": -0.049,
+    "2023": -0.002,
+    "2024": -0.052,
+    "2025": -0.021,
+    "2026": 0.015
+   },
+   "years_positive": 7,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 127553,
+     "pred": 0.486,
+     "actual": 0.5179
+    },
+    {
+     "bin": "50~60%",
+     "n": 4420650,
+     "pred": 0.5594,
+     "actual": 0.5725
+    },
+    {
+     "bin": "60~70%",
+     "n": 1305631,
+     "pred": 0.6232,
+     "actual": 0.6305
+    },
+    {
+     "bin": "70~80%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_mcap20": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24202,
+   "skill_vs_ctrl_pct": 0.009,
+   "skill_vs_base_pct": 0.402,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": 0.88,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": -0.057,
+    "2014": 0.028,
+    "2015": 0.009,
+    "2016": 0.055,
+    "2017": 0.027,
+    "2018": -0.021,
+    "2019": 0.055,
+    "2020": 0.069,
+    "2021": 0.025,
+    "2022": -0.018,
+    "2023": 0.048,
+    "2024": -0.064,
+    "2025": -0.025,
+    "2026": -0.009
+   },
+   "years_positive": 8,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 3,
+     "pred": 0.3989,
+     "actual": 1.0
+    },
+    {
+     "bin": "40~50%",
+     "n": 145126,
+     "pred": 0.4852,
+     "actual": 0.5269
+    },
+    {
+     "bin": "50~60%",
+     "n": 4301666,
+     "pred": 0.5577,
+     "actual": 0.5709
+    },
+    {
+     "bin": "60~70%",
+     "n": 1407039,
+     "pred": 0.6248,
+     "actual": 0.6309
+    },
+    {
+     "bin": "70~80%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_amt1": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24198,
+   "skill_vs_ctrl_pct": 0.025,
+   "skill_vs_base_pct": 0.417,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": 3.14,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": 0.091,
+    "2014": 0.01,
+    "2015": -0.021,
+    "2016": 0.066,
+    "2017": 0.063,
+    "2018": -0.019,
+    "2019": 0.048,
+    "2020": 0.027,
+    "2021": 0.057,
+    "2022": 0.011,
+    "2023": 0.016,
+    "2024": -0.007,
+    "2025": -0.016,
+    "2026": 0.038
+   },
+   "years_positive": 10,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 84390,
+     "pred": 0.4903,
+     "actual": 0.5238
+    },
+    {
+     "bin": "50~60%",
+     "n": 4477084,
+     "pred": 0.5577,
+     "actual": 0.571
+    },
+    {
+     "bin": "60~70%",
+     "n": 1292309,
+     "pred": 0.6259,
+     "actual": 0.6339
+    },
+    {
+     "bin": "70~80%",
+     "n": 51,
+     "pred": 0.7047,
+     "actual": 0.5686
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_amt20": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24191,
+   "skill_vs_ctrl_pct": 0.054,
+   "skill_vs_base_pct": 0.446,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": 3.38,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": -0.021,
+    "2014": 0.043,
+    "2015": -0.035,
+    "2016": 0.076,
+    "2017": 0.073,
+    "2018": 0.039,
+    "2019": 0.148,
+    "2020": 0.082,
+    "2021": 0.095,
+    "2022": 0.015,
+    "2023": 0.067,
+    "2024": 0.044,
+    "2025": 0.002,
+    "2026": 0.098
+   },
+   "years_positive": 12,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 184721,
+     "pred": 0.4866,
+     "actual": 0.5239
+    },
+    {
+     "bin": "50~60%",
+     "n": 4235019,
+     "pred": 0.557,
+     "actual": 0.5705
+    },
+    {
+     "bin": "60~70%",
+     "n": 1430728,
+     "pred": 0.6276,
+     "actual": 0.6324
+    },
+    {
+     "bin": "70~80%",
+     "n": 3366,
+     "pred": 0.7069,
+     "actual": 0.6759
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_z60": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24207,
+   "skill_vs_ctrl_pct": -0.012,
+   "skill_vs_base_pct": 0.38,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": -5.48,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": -0.031,
+    "2014": -0.029,
+    "2015": -0.031,
+    "2016": -0.024,
+    "2017": -0.012,
+    "2018": -0.026,
+    "2019": -0.007,
+    "2020": -0.001,
+    "2021": -0.005,
+    "2022": -0.008,
+    "2023": -0.002,
+    "2024": -0.01,
+    "2025": -0.006,
+    "2026": 0.011
+   },
+   "years_positive": 1,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 49076,
+     "pred": 0.4913,
+     "actual": 0.5282
+    },
+    {
+     "bin": "50~60%",
+     "n": 4567979,
+     "pred": 0.5589,
+     "actual": 0.572
+    },
+    {
+     "bin": "60~70%",
+     "n": 1236779,
+     "pred": 0.6227,
+     "actual": 0.6318
+    },
+    {
+     "bin": "70~80%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_streak": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24206,
+   "skill_vs_ctrl_pct": -0.009,
+   "skill_vs_base_pct": 0.383,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": -2.1,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": -0.047,
+    "2014": -0.025,
+    "2015": 0.001,
+    "2016": 0.024,
+    "2017": -0.001,
+    "2018": -0.01,
+    "2019": -0.003,
+    "2020": 0.019,
+    "2021": -0.017,
+    "2022": -0.012,
+    "2023": -0.018,
+    "2024": -0.025,
+    "2025": -0.026,
+    "2026": 0.011
+   },
+   "years_positive": 4,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 73676,
+     "pred": 0.4889,
+     "actual": 0.5226
+    },
+    {
+     "bin": "50~60%",
+     "n": 4505344,
+     "pred": 0.5587,
+     "actual": 0.5721
+    },
+    {
+     "bin": "60~70%",
+     "n": 1274814,
+     "pred": 0.6223,
+     "actual": 0.6308
+    },
+    {
+     "bin": "70~80%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  },
+  "m_div5": {
+   "eval_start": "2013-01-02",
+   "eval_days": 3395,
+   "eval_obs": 5853834,
+   "brier_base": 0.24299,
+   "brier_ctrl": 0.24204,
+   "brier_full": 0.24192,
+   "skill_vs_ctrl_pct": 0.05,
+   "skill_vs_base_pct": 0.442,
+   "ctrl_skill_vs_base_pct": 0.392,
+   "daily_improvement_t": 3.95,
+   "by_year_skill_vs_ctrl_pct": {
+    "2013": 0.069,
+    "2014": 0.067,
+    "2015": 0.011,
+    "2016": 0.109,
+    "2017": 0.095,
+    "2018": 0.059,
+    "2019": 0.098,
+    "2020": 0.058,
+    "2021": 0.072,
+    "2022": 0.016,
+    "2023": 0.042,
+    "2024": -0.028,
+    "2025": -0.031,
+    "2026": 0.081
+   },
+   "years_positive": 12,
+   "years_total": 14,
+   "calibration": [
+    {
+     "bin": "0~10%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "10~20%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "20~30%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "30~40%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "40~50%",
+     "n": 172925,
+     "pred": 0.4861,
+     "actual": 0.5177
+    },
+    {
+     "bin": "50~60%",
+     "n": 4334772,
+     "pred": 0.5583,
+     "actual": 0.5716
+    },
+    {
+     "bin": "60~70%",
+     "n": 1345886,
+     "pred": 0.6268,
+     "actual": 0.6335
+    },
+    {
+     "bin": "70~80%",
+     "n": 251,
+     "pred": 0.702,
+     "actual": 0.5896
+    },
+    {
+     "bin": "80~90%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    },
+    {
+     "bin": "90~100%",
+     "n": 0,
+     "pred": null,
+     "actual": null
+    }
+   ]
+  }
+ },
+ "selected_measure": "m_amt20",
+ "selection_rule": "h=20 시장 대비 부진 확률의 표본 외 Brier 개선율(통제 칸 대비)이 가장 큰 강도 산식",
+ "horizons": {
+  "5": {
+   "down": {
+    "eval_start": "2013-01-02",
+    "eval_days": 3410,
+    "eval_obs": 5878451,
+    "brier_base": 0.24917,
+    "brier_ctrl": 0.24887,
+    "brier_full": 0.24888,
+    "skill_vs_ctrl_pct": -0.003,
+    "skill_vs_base_pct": 0.115,
+    "ctrl_skill_vs_base_pct": 0.118,
+    "daily_improvement_t": -0.6,
+    "by_year_skill_vs_ctrl_pct": {
+     "2013": -0.028,
+     "2014": 0.012,
+     "2015": -0.022,
+     "2016": -0.011,
+     "2017": 0.032,
+     "2018": -0.032,
+     "2019": 0.035,
+     "2020": -0.039,
+     "2021": 0.004,
+     "2022": -0.029,
+     "2023": 0.009,
+     "2024": 0.012,
+     "2025": 0.012,
+     "2026": -0.001
+    },
+    "years_positive": 7,
+    "years_total": 14,
+    "calibration": [
+     {
+      "bin": "0~10%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "10~20%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "20~30%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "30~40%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "40~50%",
+      "n": 931059,
+      "pred": 0.4894,
+      "actual": 0.511
+     },
+     {
+      "bin": "50~60%",
+      "n": 4926198,
+      "pred": 0.5291,
+      "actual": 0.534
+     },
+     {
+      "bin": "60~70%",
+      "n": 21194,
+      "pred": 0.6095,
+      "actual": 0.5962
+     },
+     {
+      "bin": "70~80%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "80~90%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "90~100%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     }
+    ]
+   },
+   "under": {
+    "eval_start": "2013-01-02",
+    "eval_days": 3410,
+    "eval_obs": 5878451,
+    "brier_base": 0.24544,
+    "brier_ctrl": 0.245,
+    "brier_full": 0.24496,
+    "skill_vs_ctrl_pct": 0.018,
+    "skill_vs_base_pct": 0.197,
+    "ctrl_skill_vs_base_pct": 0.179,
+    "daily_improvement_t": 2.86,
+    "by_year_skill_vs_ctrl_pct": {
+     "2013": 0.032,
+     "2014": 0.004,
+     "2015": -0.01,
+     "2016": 0.018,
+     "2017": 0.041,
+     "2018": -0.006,
+     "2019": 0.063,
+     "2020": 0.006,
+     "2021": 0.022,
+     "2022": 0.013,
+     "2023": 0.018,
+     "2024": -0.009,
+     "2025": 0.026,
+     "2026": 0.032
+    },
+    "years_positive": 11,
+    "years_total": 14,
+    "calibration": [
+     {
+      "bin": "0~10%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "10~20%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "20~30%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "30~40%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "40~50%",
+      "n": 66728,
+      "pred": 0.4914,
+      "actual": 0.5155
+     },
+     {
+      "bin": "50~60%",
+      "n": 5398995,
+      "pred": 0.555,
+      "actual": 0.5648
+     },
+     {
+      "bin": "60~70%",
+      "n": 412728,
+      "pred": 0.6133,
+      "actual": 0.6163
+     },
+     {
+      "bin": "70~80%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "80~90%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "90~100%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     }
+    ]
+   }
+  },
+  "20": {
+   "down": {
+    "eval_start": "2013-01-02",
+    "eval_days": 3395,
+    "eval_obs": 5853834,
+    "brier_base": 0.24867,
+    "brier_ctrl": 0.24792,
+    "brier_full": 0.24785,
+    "skill_vs_ctrl_pct": 0.029,
+    "skill_vs_base_pct": 0.332,
+    "ctrl_skill_vs_base_pct": 0.303,
+    "daily_improvement_t": 1.93,
+    "by_year_skill_vs_ctrl_pct": {
+     "2013": -0.028,
+     "2014": 0.044,
+     "2015": -0.008,
+     "2016": 0.016,
+     "2017": 0.129,
+     "2018": -0.02,
+     "2019": 0.114,
+     "2020": -0.058,
+     "2021": 0.051,
+     "2022": -0.021,
+     "2023": 0.098,
+     "2024": 0.028,
+     "2025": 0.036,
+     "2026": 0.014
+    },
+    "years_positive": 9,
+    "years_total": 14,
+    "calibration": [
+     {
+      "bin": "0~10%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "10~20%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "20~30%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "30~40%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "40~50%",
+      "n": 1438519,
+      "pred": 0.4806,
+      "actual": 0.5131
+     },
+     {
+      "bin": "50~60%",
+      "n": 4031130,
+      "pred": 0.5363,
+      "actual": 0.5438
+     },
+     {
+      "bin": "60~70%",
+      "n": 384015,
+      "pred": 0.6211,
+      "actual": 0.6165
+     },
+     {
+      "bin": "70~80%",
+      "n": 170,
+      "pred": 0.7052,
+      "actual": 0.5765
+     },
+     {
+      "bin": "80~90%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "90~100%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     }
+    ]
+   },
+   "under": {
+    "eval_start": "2013-01-02",
+    "eval_days": 3395,
+    "eval_obs": 5853834,
+    "brier_base": 0.24299,
+    "brier_ctrl": 0.24204,
+    "brier_full": 0.24191,
+    "skill_vs_ctrl_pct": 0.054,
+    "skill_vs_base_pct": 0.446,
+    "ctrl_skill_vs_base_pct": 0.392,
+    "daily_improvement_t": 3.38,
+    "by_year_skill_vs_ctrl_pct": {
+     "2013": -0.021,
+     "2014": 0.043,
+     "2015": -0.035,
+     "2016": 0.076,
+     "2017": 0.073,
+     "2018": 0.039,
+     "2019": 0.148,
+     "2020": 0.082,
+     "2021": 0.095,
+     "2022": 0.015,
+     "2023": 0.067,
+     "2024": 0.044,
+     "2025": 0.002,
+     "2026": 0.098
+    },
+    "years_positive": 12,
+    "years_total": 14,
+    "calibration": [
+     {
+      "bin": "0~10%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "10~20%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "20~30%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "30~40%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "40~50%",
+      "n": 184721,
+      "pred": 0.4866,
+      "actual": 0.5239
+     },
+     {
+      "bin": "50~60%",
+      "n": 4235019,
+      "pred": 0.557,
+      "actual": 0.5705
+     },
+     {
+      "bin": "60~70%",
+      "n": 1430728,
+      "pred": 0.6276,
+      "actual": 0.6324
+     },
+     {
+      "bin": "70~80%",
+      "n": 3366,
+      "pred": 0.7069,
+      "actual": 0.6759
+     },
+     {
+      "bin": "80~90%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "90~100%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     }
+    ]
+   }
+  },
+  "60": {
+   "down": {
+    "eval_start": "2013-01-02",
+    "eval_days": 3355,
+    "eval_obs": 5784748,
+    "brier_base": 0.24752,
+    "brier_ctrl": 0.24629,
+    "brier_full": 0.24619,
+    "skill_vs_ctrl_pct": 0.04,
+    "skill_vs_base_pct": 0.539,
+    "ctrl_skill_vs_base_pct": 0.499,
+    "daily_improvement_t": 1.21,
+    "by_year_skill_vs_ctrl_pct": {
+     "2013": -0.092,
+     "2014": -0.002,
+     "2015": -0.117,
+     "2016": 0.033,
+     "2017": 0.265,
+     "2018": 0.039,
+     "2019": 0.099,
+     "2020": -0.202,
+     "2021": 0.04,
+     "2022": 0.113,
+     "2023": 0.086,
+     "2024": 0.092,
+     "2025": 0.088,
+     "2026": 0.087
+    },
+    "years_positive": 10,
+    "years_total": 14,
+    "calibration": [
+     {
+      "bin": "0~10%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "10~20%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "20~30%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "30~40%",
+      "n": 5220,
+      "pred": 0.3943,
+      "actual": 0.5249
+     },
+     {
+      "bin": "40~50%",
+      "n": 1536473,
+      "pred": 0.4762,
+      "actual": 0.5277
+     },
+     {
+      "bin": "50~60%",
+      "n": 3468353,
+      "pred": 0.5416,
+      "actual": 0.5566
+     },
+     {
+      "bin": "60~70%",
+      "n": 758181,
+      "pred": 0.6313,
+      "actual": 0.6313
+     },
+     {
+      "bin": "70~80%",
+      "n": 16521,
+      "pred": 0.7202,
+      "actual": 0.6866
+     },
+     {
+      "bin": "80~90%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "90~100%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     }
+    ]
+   },
+   "under": {
+    "eval_start": "2013-01-02",
+    "eval_days": 3355,
+    "eval_obs": 5784748,
+    "brier_base": 0.24066,
+    "brier_ctrl": 0.23898,
+    "brier_full": 0.23882,
+    "skill_vs_ctrl_pct": 0.067,
+    "skill_vs_base_pct": 0.765,
+    "ctrl_skill_vs_base_pct": 0.699,
+    "daily_improvement_t": 2.42,
+    "by_year_skill_vs_ctrl_pct": {
+     "2013": -0.042,
+     "2014": -0.013,
+     "2015": -0.11,
+     "2016": 0.096,
+     "2017": 0.142,
+     "2018": 0.069,
+     "2019": 0.108,
+     "2020": -0.027,
+     "2021": 0.11,
+     "2022": 0.192,
+     "2023": 0.125,
+     "2024": 0.063,
+     "2025": 0.051,
+     "2026": 0.093
+    },
+    "years_positive": 10,
+    "years_total": 14,
+    "calibration": [
+     {
+      "bin": "0~10%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "10~20%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "20~30%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "30~40%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "40~50%",
+      "n": 170416,
+      "pred": 0.4814,
+      "actual": 0.5239
+     },
+     {
+      "bin": "50~60%",
+      "n": 3567650,
+      "pred": 0.5585,
+      "actual": 0.5715
+     },
+     {
+      "bin": "60~70%",
+      "n": 2013071,
+      "pred": 0.6396,
+      "actual": 0.6476
+     },
+     {
+      "bin": "70~80%",
+      "n": 33611,
+      "pred": 0.7181,
+      "actual": 0.6864
+     },
+     {
+      "bin": "80~90%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     },
+     {
+      "bin": "90~100%",
+      "n": 0,
+      "pred": null,
+      "actual": null
+     }
+    ]
+   }
+  }
+ },
+ "market_gauge": {
+  "definition": "적격 종목 전체의 개인 5일 순매수대금 합 ÷ 5일 거래대금 합. 점수 = 직전 3년(최소 1년) 분포에서의 백분위(0~100)",
+  "tests": {
+   "kospi_5": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0016,
+      "p_down": 0.4839,
+      "days": 651
+     },
+     "20-40": {
+      "mean": 0.0009,
+      "p_down": 0.4411,
+      "days": 671
+     },
+     "40-60": {
+      "mean": 0.0013,
+      "p_down": 0.4594,
+      "days": 677
+     },
+     "60-80": {
+      "mean": 0.0002,
+      "p_down": 0.46,
+      "days": 700
+     },
+     "80-100": {
+      "mean": 0.0048,
+      "p_down": 0.3938,
+      "days": 711
+     }
+    },
+    "slope_per_100pt": 0.0025,
+    "t": 0.75,
+    "p": 0.45339,
+    "hi_minus_lo": 0.0032
+   },
+   "kospi_20": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0064,
+      "p_down": 0.4761,
+      "days": 649
+     },
+     "20-40": {
+      "mean": 0.0101,
+      "p_down": 0.4281,
+      "days": 668
+     },
+     "40-60": {
+      "mean": 0.0073,
+      "p_down": 0.4601,
+      "days": 676
+     },
+     "60-80": {
+      "mean": 0.0063,
+      "p_down": 0.4388,
+      "days": 695
+     },
+     "80-100": {
+      "mean": 0.0074,
+      "p_down": 0.4243,
+      "days": 707
+     }
+    },
+    "slope_per_100pt": -0.0006,
+    "t": -0.06,
+    "p": 0.95119,
+    "hi_minus_lo": 0.001
+   },
+   "kospi_60": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0216,
+      "p_down": 0.4082,
+      "days": 637
+     },
+     "20-40": {
+      "mean": 0.0301,
+      "p_down": 0.4223,
+      "days": 663
+     },
+     "40-60": {
+      "mean": 0.0197,
+      "p_down": 0.4426,
+      "days": 671
+     },
+     "60-80": {
+      "mean": 0.0168,
+      "p_down": 0.4716,
+      "days": 687
+     },
+     "80-100": {
+      "mean": 0.0388,
+      "p_down": 0.4562,
+      "days": 697
+     }
+    },
+    "slope_per_100pt": 0.012,
+    "t": 0.58,
+    "p": 0.56254,
+    "hi_minus_lo": 0.0172
+   },
+   "kosdaq_5": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0032,
+      "p_down": 0.4209,
+      "days": 651
+     },
+     "20-40": {
+      "mean": 0.0004,
+      "p_down": 0.465,
+      "days": 671
+     },
+     "40-60": {
+      "mean": -0.0006,
+      "p_down": 0.452,
+      "days": 677
+     },
+     "60-80": {
+      "mean": -0.0001,
+      "p_down": 0.4486,
+      "days": 700
+     },
+     "80-100": {
+      "mean": 0.0026,
+      "p_down": 0.4402,
+      "days": 711
+     }
+    },
+    "slope_per_100pt": -0.0018,
+    "t": -0.44,
+    "p": 0.65848,
+    "hi_minus_lo": -0.0007
+   },
+   "kosdaq_20": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0072,
+      "p_down": 0.4438,
+      "days": 649
+     },
+     "20-40": {
+      "mean": 0.0034,
+      "p_down": 0.4506,
+      "days": 668
+     },
+     "40-60": {
+      "mean": 0.0033,
+      "p_down": 0.429,
+      "days": 676
+     },
+     "60-80": {
+      "mean": 0.0053,
+      "p_down": 0.4201,
+      "days": 695
+     },
+     "80-100": {
+      "mean": 0.0013,
+      "p_down": 0.454,
+      "days": 707
+     }
+    },
+    "slope_per_100pt": -0.0059,
+    "t": -0.54,
+    "p": 0.58784,
+    "hi_minus_lo": -0.0059
+   },
+   "kosdaq_60": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0078,
+      "p_down": 0.4443,
+      "days": 637
+     },
+     "20-40": {
+      "mean": 0.0147,
+      "p_down": 0.448,
+      "days": 663
+     },
+     "40-60": {
+      "mean": 0.0148,
+      "p_down": 0.4605,
+      "days": 671
+     },
+     "60-80": {
+      "mean": 0.0125,
+      "p_down": 0.4934,
+      "days": 687
+     },
+     "80-100": {
+      "mean": 0.014,
+      "p_down": 0.5093,
+      "days": 697
+     }
+    },
+    "slope_per_100pt": 0.0027,
+    "t": 0.11,
+    "p": 0.9086,
+    "hi_minus_lo": 0.0062
+   },
+   "equal_weight_20": {
+    "bins": {
+     "0-20": {
+      "mean": 0.0077,
+      "p_down": 0.4268,
+      "days": 649
+     },
+     "20-40": {
+      "mean": 0.0039,
+      "p_down": 0.4596,
+      "days": 668
+     },
+     "40-60": {
+      "mean": 0.0042,
+      "p_down": 0.4556,
+      "days": 676
+     },
+     "60-80": {
+      "mean": 0.0098,
+      "p_down": 0.3784,
+      "days": 695
+     },
+     "80-100": {
+      "mean": 0.0108,
+      "p_down": 0.4074,
+      "days": 707
+     }
+    },
+    "slope_per_100pt": 0.0056,
+    "t": 0.52,
+    "p": 0.60521,
+    "hi_minus_lo": 0.0031
+   }
+  },
+  "latest": {
+   "date": "2026-12-01",
+   "score": 2.5,
+   "intensity5": -0.04869
+  }
+ }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GAEMI WAR — 개인 vs 외국인·기관 수급 대결 | 개미 지수</title>
+  <meta name="description" content="개인과 외국인·기관의 순매수가 엇갈렸을 때 이후 주가 성과 비교. 2010년 이후 KRX·NXT 수급 데이터 검증." />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="signal.css?v=20261203" />
+</head>
+<body data-page="war">
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:6px">
+      <div class="kicker">GAEMI WAR</div>
+      <h1 style="font-size:clamp(26px,4.6vw,40px)">개인과 외국인·기관이<br />엇갈렸을 때 누가 이겼나</h1>
+      <p class="sub" id="warSub"></p>
+    </section>
+
+    <section class="blk">
+      <h2>수급 대결 과거 전적</h2>
+      <p class="lead" id="warDef"></p>
+      <div class="ctrls">
+        <span><label>보유 기간</label><span class="seg" id="warH"></span></span>
+      </div>
+      <div class="card">
+        <div class="chart" id="warChart"></div>
+        <div class="scroll" style="margin-top:10px"><table class="tbl" id="warTbl"></table></div>
+        <div class="note" style="margin-top:8px">승률은 종목-일 기준(이후 초과수익 &gt; 0인 비율), 평균 초과수익은 날짜별 평균의 시계열 평균입니다. 초과수익 분포의 중앙값이 음수이므로 평균 초과수익이 양수여도 승률이 50% 아래일 수 있습니다.</div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>주체별 집중 매수·매도 성과 비교</h2>
+      <p class="lead">각 투자 주체(개인·외국인·기관) 거래대금 대비 5일 순매수 상위 10%와 하위 10%의 이후 초과수익. 세 주체 순매수 합이 약 0이므로 외국인·기관 결과는 개인 결과의 거울상에 가까워 독립된 증거가 아닙니다.</p>
+      <div class="card">
+        <h3>보유 기간별 집중 매수(상위 10%) 초과수익</h3>
+        <div class="legend" id="invBuyLegend"></div>
+        <div class="chart" id="invBuyChart"></div>
+        <div class="scroll" style="margin-top:10px"><table class="tbl" id="invCmpTbl"></table></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>연도별 주체 성적 (20거래일)</h2>
+      <div class="ctrls">
+        <span><label>지표</label><span class="seg" id="yrMetric"></span></span>
+      </div>
+      <div class="card">
+        <div class="legend" id="yrLegend"></div>
+        <div class="chart" id="yrLines"></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>36개 조건별 개인 vs 외국인 (20거래일)</h2>
+      <p class="lead">기간(3) × 국면(2) × 시장(2) × 시가총액(3)으로 나눈 조건별 개인 상위 10%와 외국인 상위 10% 비교. 다중검정(BH-FDR) 보정 q값 함께 표기.</p>
+      <div class="ctrls">
+        <span><label>표시</label><span class="seg" id="condFilter"></span></span>
+      </div>
+      <div class="card scroll">
+        <table class="tbl" id="condTbl"></table>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>오늘의 수급 대결 종목</h2>
+      <p class="lead" id="todayWarLead"></p>
+      <div class="ctrls">
+        <span><label>대결</label><span class="seg" id="todayWarPair"></span></span>
+      </div>
+      <div class="card scroll">
+        <table class="tbl" id="todayWarTbl"></table>
+        <div class="note" style="margin-top:8px">주의: 일별 영속 원장에는 외국인·기관 NXT 수급이 없어 오늘 표의 외국인·기관 순매수 강도는 KRX 정규장 기준이며, 거래대금은 수량×종가 추정치입니다.</div>
+      </div>
+    </section>
+  </main>
+  <script src="data/signal_research.js?v=20261203"></script>
+  <script src="data/signal_today.js?v=20261203"></script>
+  <script src="signal.js?v=20261203"></script>
+  <script src="signal-war.js?v=20261203"></script>
+</body>
+</html>
