@@ -1,6 +1,6 @@
 {
-  "audit_timestamp": "2026-12-01 00:28:01",
-  "data_as_of": "2026-11-30",
+  "audit_timestamp": "2026-12-03 02:06:45",
+  "data_as_of": "2026-12-02",
   "base_start_date": "2025-06-02",
   "universe_audit": {
     "total_krx_listed": 2729,
@@ -18,13 +18,13 @@
     "verification_status": "PASS (수정종가 정합성 및 가격 연속성 100% 검증)"
   },
   "key_metrics_summary": {
-    "kospi_index_drawdown": -42.72,
-    "kospi_stocks_median_drawdown": -43.0,
-    "kospi_down_30_count_and_ratio": "585/794 (73.7%)",
-    "kosdaq_index_drawdown": -39.93,
-    "kosdaq_stocks_median_drawdown": -52.62,
-    "kosdaq_down_30_count_and_ratio": "1366/1644 (83.1%)",
-    "retail_top50_median_drawdown": -48.28,
+    "kospi_index_drawdown": -41.32,
+    "kospi_stocks_median_drawdown": -42.56,
+    "kospi_down_30_count_and_ratio": "586/794 (73.8%)",
+    "kosdaq_index_drawdown": -40.29,
+    "kosdaq_stocks_median_drawdown": -52.6,
+    "kosdaq_down_30_count_and_ratio": "1350/1644 (82.1%)",
+    "retail_top50_median_drawdown": -50.36,
     "retail_top50_down_30_count_and_ratio": "44/50 (88.0%)"
   }
 }
