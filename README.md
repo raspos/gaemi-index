@@ -2,7 +2,7 @@
 
 **DataBrew WATCH SERIES — 한국 개인투자자들은 시장과 다른 주식을 선택했을까? 그리고 그 선택은 어떤 결과를 가져왔을까?**
 
-- **라이브 서비스**: https://raspos.github.io/gaemi-index/
+- **라이브 서비스**: https://gaemi.databrew.co.kr/
 - **GitHub 저장소**: https://github.com/raspos/gaemi-index
 
 최근 36개월간 개인투자자가 시가총액 대비 집중 매수한 일반 보통주 50개를 분기마다 동일가중(2%)으로 재구성해 추적하는 데이터저널리즘 프로젝트입니다.
