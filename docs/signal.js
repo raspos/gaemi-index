@@ -40,11 +40,11 @@
     const html = `
     <nav class="svc" aria-label="서비스 전환">
       <span class="svc-l">서비스</span>
-      <a class="svc-on" href="./" aria-current="page">개미 지수 · 개미는 역지표일까</a>
       <a href="https://bok.databrew.co.kr/" rel="noopener">BOK워치 · 금통위 금리 결정 ↗</a>
       <a href="https://fx.databrew.co.kr/" rel="noopener">FX워치 · 환율의 확률과 압력 ↗</a>
       <a href="https://debt.databrew.co.kr/" rel="noopener">DEBT워치 · 빚과 차환압력 ↗</a>
       <a href="https://apt.databrew.co.kr/" rel="noopener">APT워치 · 서울 아파트 시장심리 ↗</a>
+      <a class="svc-on" href="./" aria-current="page">개미 지수 · 개미는 역지표일까</a>
     </nav>
     <header class="top">
       <a class="brand" href="./" title="처음 화면으로">
