@@ -78,7 +78,8 @@ jobs:
         run: |
           python scripts/fetch_gaemi_news.py || true
 
-      - name: Step 9-1b. Update GAEMI SIGNAL daily data & web bundles
+      - name: Step 9-1b. Update GAEMI SIGNAL daily data & web bundles (실패해도 GAEMI 50 갱신은 계속)
+        continue-on-error: true
         run: |
           python scripts/signal/build_signal_daily.py
           python scripts/signal/build_web_bundle.py
