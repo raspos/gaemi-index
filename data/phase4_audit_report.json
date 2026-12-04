@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 06:08:07",
+  "generated_at": "2026-12-04 22:19:48",
   "section3_estimation_method_comparison": {
     "methods": {
       "plan_a": "A안 (공식 대표): 일별 순매수수량 × 당일 정규장 종가",
@@ -499,7 +499,7 @@
           "intensity_b": 13.6617,
           "net_a_eok": 247.05,
           "net_b_eok": 248.59,
-          "avg_marcap_36m_eok": 1819.578678013468,
+          "avg_marcap_36m_eok": 1819.5786780134683,
           "end_marcap_eok": 4925.401481
         },
         {
@@ -603,7 +603,7 @@
           "intensity_b": 11.9979,
           "net_a_eok": 4650.04,
           "net_b_eok": 5198.46,
-          "avg_marcap_36m_eok": 43327.92062259208,
+          "avg_marcap_36m_eok": 43327.92062259209,
           "end_marcap_eok": 36124.0472384
         },
         {
@@ -1229,7 +1229,7 @@
           "intensity_a": 13.5771,
           "net_b_eok": 248.59,
           "net_a_eok": 247.05,
-          "avg_marcap_36m_eok": 1819.578678013468,
+          "avg_marcap_36m_eok": 1819.5786780134683,
           "end_marcap_eok": 4925.401481
         },
         {
@@ -1359,7 +1359,7 @@
           "intensity_a": 10.7322,
           "net_b_eok": 5198.46,
           "net_a_eok": 4650.04,
-          "avg_marcap_36m_eok": 43327.92062259208,
+          "avg_marcap_36m_eok": 43327.92062259209,
           "end_marcap_eok": 36124.0472384
         },
         {
@@ -2000,33 +2000,33 @@
     ],
     "index_performance_comparison": {
       "plan_a_index": {
-        "current": 892.87,
-        "daily_change_pt": 31.52,
-        "daily_change_pct": 3.66,
-        "total_return_pct": -10.71,
+        "current": 838.63,
+        "daily_change_pt": -54.24,
+        "daily_change_pct": -6.07,
+        "total_return_pct": -16.14,
         "mdd_pct": -57.83,
-        "ann_volatility_pct": 39.32,
-        "corr_kospi": 0.7661,
-        "corr_kosdaq": 0.9402,
+        "ann_volatility_pct": 39.51,
+        "corr_kospi": 0.768,
+        "corr_kosdaq": 0.9409,
         "high": 1764.01,
         "low": 743.83
       },
       "plan_b_index": {
-        "current": 1027.06,
-        "daily_change_pt": 39.07,
-        "daily_change_pct": 3.95,
-        "total_return_pct": 2.71,
+        "current": 964.18,
+        "daily_change_pt": -62.88,
+        "daily_change_pct": -6.12,
+        "total_return_pct": -3.58,
         "mdd_pct": -58.03,
-        "ann_volatility_pct": 40.71,
-        "corr_kospi": 0.7662,
-        "corr_kosdaq": 0.9411,
+        "ann_volatility_pct": 40.89,
+        "corr_kospi": 0.7681,
+        "corr_kosdaq": 0.9417,
         "high": 2023.56,
         "low": 788.31
       },
-      "final_index_diff_b_minus_a_pt": 134.19,
-      "total_return_diff_b_minus_a_pctp": 13.42,
-      "daily_return_correlation_a_vs_b": 0.99406,
-      "stability_evaluation": "9개 분기 전체 적격 후보군에서 A안과 B안으로 상위 50개를 각각 독립 선정한 결과, 2026 Q4 공통 종목은 47/50개(94.0%)이며 9개 분기 평균 공통 종목 수는 46.3/50개(92.7%)입니다. 전체 기간 누적 수익률은 A안 -10.71%(892.87pt) vs B안 +2.71%(1027.06pt)로 수익률 차이는 13.42%p, 일간 수익률 상관계수는 0.99406입니다. 45~55위 경계 구간에서는 단가 가정에 따라 3~5개 종목이 교체될 수 있으므로 지수값을 잠정치로 명시하되, 코스피(+87.79%)·코스닥(-15.47%)·비슷한 주식 50개(-3.50%)·외국인(+17.51%)·기관(+15.34%)과의 상대적 성과 순서와 핵심 결론은 A안과 B안 모두 동일하게 유지됩니다."
+      "final_index_diff_b_minus_a_pt": 125.55,
+      "total_return_diff_b_minus_a_pctp": 12.56,
+      "daily_return_correlation_a_vs_b": 0.99412,
+      "stability_evaluation": "9개 분기 전체 적격 후보군에서 A안과 B안으로 상위 50개를 각각 독립 선정한 결과, 2026 Q4 공통 종목은 47/50개(94.0%)이며 9개 분기 평균 공통 종목 수는 46.3/50개(92.7%)입니다. 전체 기간 누적 수익률은 A안 -16.14%(838.63pt) vs B안 -3.58%(964.18pt)로 수익률 차이는 12.56%p, 일간 수익률 상관계수는 0.99412입니다. 45~55위 경계 구간에서는 단가 가정에 따라 3~5개 종목이 교체될 수 있으므로 지수값을 잠정치로 명시하되, 코스피(+87.79%)·코스닥(-15.47%)·비슷한 주식 50개(-3.50%)·외국인(+17.51%)·기관(+15.34%)과의 상대적 성과 순서와 핵심 결론은 A안과 B안 모두 동일하게 유지됩니다."
     }
   },
   "section4_historical_marcap_verification": {
@@ -2254,18 +2254,18 @@
     },
     "risk_exposure": {
       "ann_volatility_pct": {
-        "gaemi_pure": 39.32,
-        "matched_50": 35.24
+        "gaemi_pure": 39.51,
+        "matched_50": 35.44
       },
       "corr_kospi": {
-        "gaemi_pure": 0.7661,
-        "matched_50": 0.7549
+        "gaemi_pure": 0.768,
+        "matched_50": 0.7569
       },
       "corr_kosdaq": {
-        "gaemi_pure": 0.9402,
-        "matched_50": 0.9489
+        "gaemi_pure": 0.9409,
+        "matched_50": 0.9494
       },
-      "corr_between_pure_and_matched": 0.9373
+      "corr_between_pure_and_matched": 0.938
     },
     "size_bucket_comparison": [
       {
