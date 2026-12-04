@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-04T22:22:24.737664+09:00",
-  "last_success_at": "2026-12-04T22:22:24.737664+09:00",
+  "last_updated": "2026-12-05T02:57:20.594025+09:00",
+  "last_success_at": "2026-12-05T02:57:20.594025+09:00",
   "last_status": "success",
-  "status_message": "정상 수집 및 병합 (+71건 추가)",
+  "status_message": "정상 수집 및 병합 (+0건 추가)",
   "total_articles": 349,
   "outlets_monitored_count": 47,
   "outlets_collected_count": 43,
