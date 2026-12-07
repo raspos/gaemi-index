@@ -1,12 +1,13 @@
 {
- "as_of": "2026-12-04",
- "eligible": 1651,
+ "as_of": "2026-12-07",
+ "eligible": 1655,
  "market_cap_source": "FinanceDataReader StockListing(KRX) 당일",
  "missing_mcap": 31,
  "top_buy_n": 20,
  "verdicts": {
-  "신호 없음": 1419,
-  "상대 우위": 127,
-  "하락 위험": 105
+  "신호 없음": 1431,
+  "상대 우위": 114,
+  "하락 위험": 109,
+  "판단 유보": 1
  }
 }
