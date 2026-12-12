@@ -159,17 +159,20 @@ def merge_and_validate_ledger(existing_df, new_df, universe_df, allow_no_new_dat
     if len(combined) < old_total_rows:
         raise ValueError(f"[원장 검증 실패] 병합 후 레코드 수({len(combined):,})가 기존({old_total_rows:,})보다 감소했습니다.")
 
-    # 5. 날짜별 종목 수의 비정상 급감 탐지 (최근 10거래일 기준 평균 대비 80% 이상 유지)
+    # 5. 신규 거래일과 최신 거래일의 종목 수를 최근 10거래일 중앙값과 비교
     sorted_dates = sorted(list(new_dates_set))
-    recent_10 = sorted_dates[-10:]
-    recent_counts = combined[combined["date"].isin(recent_10)].groupby("date")["code"].count()
-    median_recent_cnt = float(recent_counts.median())
+    added_dates = sorted(new_dates_set - old_dates)
+    date_counts = combined.groupby("date")["code"].count()
+    reference_dates = sorted(old_dates)[-10:] or sorted_dates[-10:]
+    median_recent_cnt = float(date_counts.loc[reference_dates].median())
     latest_dt = sorted_dates[-1]
-    latest_dt_cnt = int(recent_counts.loc[latest_dt])
-    if latest_dt_cnt < median_recent_cnt * 0.80:
+    latest_dt_cnt = int(date_counts.loc[latest_dt])
+    incomplete = date_counts.loc[sorted(set(added_dates) | {latest_dt})]
+    incomplete = incomplete[incomplete < median_recent_cnt * 0.80]
+    if not incomplete.empty:
         raise ValueError(
-            f"[원장 검증 실패] 최신 거래일({latest_dt}) 수집 종목 수({latest_dt_cnt}개)가 "
-            f"최근 중앙값({median_recent_cnt:.0f}개)의 80% 미만입니다. 부분 수집 오류로 판단하여 업데이트를 중단합니다."
+            f"[원장 검증 실패] 부분 수집 거래일(종목 수): {incomplete.to_dict()}. "
+            f"최근 중앙값({median_recent_cnt:.0f}개)의 80% 미만입니다."
         )
 
     # 6. 지수 편입에 필요한 36개월 관측자료 확보 종목 수 검증
@@ -187,7 +190,6 @@ def merge_and_validate_ledger(existing_df, new_df, universe_df, allow_no_new_dat
     else:
         delisted_in_ledger = 0
 
-    added_dates = sorted(list(new_dates_set - old_dates))
     net_added_rows = int(len(combined) - old_total_rows)
 
     stats = {
@@ -325,12 +327,24 @@ def run_pipeline_update(mode="daily", skip_network=False):
         df_new = pd.DataFrame(columns=RAW_COLS)
         failed_codes = []
     else:
-        universe_df, _ = build_universe()
-        collect_benchmarks()
+        bench = collect_benchmarks()
+        benchmark_date = bench["date"].iloc[-1]
+        if benchmark_date < existing_df["date"].max():
+            raise ValueError(f"KRX benchmark snapshot {benchmark_date} is older than the verified ledger")
+        universe_df, _ = build_universe(benchmark_date)
         df_new, failed_codes = asyncio.run(fetch_incremental_or_backfill(universe_df, existing_df, mode=mode))
 
     print("  [2/4] 기존 원장과 증분 병합 및 무결성·완전성 검증 중...")
     combined_df, merge_stats = merge_and_validate_ledger(existing_df, df_new, universe_df)
+    if not skip_network:
+        expected_dates = set(bench.loc[bench["date"] > merge_stats["old_max_date"], "date"])
+        observed_dates = {date for date in merge_stats["added_trading_dates"] if date > merge_stats["old_max_date"]}
+        if expected_dates != observed_dates:
+            raise ValueError(
+                f"KRX benchmark and investor trading dates differ: "
+                f"missing from investor data={sorted(expected_dates - observed_dates)}, "
+                f"missing from benchmark={sorted(observed_dates - expected_dates)}"
+            )
 
     print("  [3/4] 연도별 영속 샤드 원장 원자적(Atomic) 저장 중...")
     shard_hashes = save_sharded_ledger_atomic(combined_df)

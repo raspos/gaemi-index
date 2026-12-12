@@ -3,9 +3,9 @@ PHASE 1 & 2: GAEMI INDEX 데이터 확보, 품질 감사 및 개인 순매수 �
 - 대상 시장: KOSPI, KOSDAQ 일반 보통주 (ETF, ETN, SPAC, 우선주, 리츠, 외국주권/DR, 인프라펀드 제외)
 - 생존자 편향 방지: 현재 상장 보통주 + 2021년 이후 상장폐지된 보통주 전수 포함
 - 원천 데이터:
-  1) KRX 상장종목 / 상장폐지종목 메타데이터 (FinanceDataReader / KIND)
+  1) KRX 상장종목 / 상장폐지종목 메타데이터 (FinanceDataReader 공개 KRX 캐시)
   2) 종목별 일별 투자자별(개인/외국인/기관) 매수·매도·순매수 및 기준가/종가 (Naver Stock Security API v2 - KRX 및 NXT 분리 집계)
-  3) KOSPI / KOSDAQ 지수 일별 시계열 (FinanceDataReader)
+  3) KOSPI / KOSDAQ 지수 일별 시계열 (동일 공개 KRX 캐시)
 """
 
 import os
@@ -13,27 +13,55 @@ import sys
 import time
 import json
 import asyncio
+from datetime import datetime, timedelta, timezone
+from io import BytesIO
+
 import aiohttp
 import pandas as pd
 import numpy as np
-import FinanceDataReader as fdr
-from datetime import datetime
+import requests
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
+KRX_CACHE_URL = "https://raw.githubusercontent.com/FinanceData/fdr_krx_data_cache/master/data"
+BENCHMARK_START = "2021-09-01"
 
 
-def build_universe():
+def read_krx_cache_csv(path, required_columns, dtype=None):
+    response = requests.get(f"{KRX_CACHE_URL}/{path}", timeout=20)
+    response.raise_for_status()
+    frame = pd.read_csv(BytesIO(response.content), encoding="utf-8-sig", dtype=dtype)
+    if frame.empty or not set(required_columns).issubset(frame.columns):
+        raise ValueError(f"Empty KRX cache snapshot or missing columns: {path}")
+    return frame
+
+
+def read_market_cap_snapshot(as_of):
+    return read_krx_cache_csv(
+        f"listing/krx/{as_of}.csv",
+        ("Code", "ISU_CD", "Name", "Market", "MarketId", "Dept", "Close", "Marcap", "Stocks"),
+        dtype={"Code": str, "ISU_CD": str, "Dept": str},
+    )
+
+
+def build_universe(as_of):
     print("[1/4] 종목 유니버스 구축 및 필터링 감사 중...")
-    df_krx = fdr.StockListing('KRX')
-    df_desc = fdr.StockListing('KRX-DESC')
-    df_del = fdr.StockListing('KRX-DELISTING')
+    df_krx = read_market_cap_snapshot(as_of)
+    df_desc = read_krx_cache_csv(
+        f"listing/desc/{as_of}.csv", ("Code", "Industry", "ListingDate"), dtype={"Code": str}
+    )
+    df_del = read_krx_cache_csv(
+        f"listing/delisting/{as_of}.csv",
+        ("Symbol", "Name", "Market", "SecuGroup", "Kind", "Reason", "Industry",
+         "ListingDate", "DelistingDate", "ListingShares", "ToSymbol"),
+        dtype={"Symbol": str, "ToSymbol": str},
+    )
 
     # 1. 현재 상장 종목 (KOSPI, KOSDAQ)
     m = pd.merge(
         df_krx,
-        df_desc[['Code', 'Sector', 'Industry', 'Products', 'ListingDate']],
+        df_desc[['Code', 'Industry', 'ListingDate']],
         on='Code',
         how='left'
     )
@@ -158,6 +186,8 @@ async def fetch_stock_history(session, sem, code, max_pages=7, min_date="2021-09
             for attempt in range(3):
                 try:
                     async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=12)) as resp:
+                        if resp.status in (401, 403, 429):
+                            resp.raise_for_status()
                         if resp.status != 200:
                             break
                         data = await resp.json()
@@ -210,6 +240,8 @@ async def fetch_stock_history(session, sem, code, max_pages=7, min_date="2021-09
                         if not has_next or (last_dt and last_dt < min_date) or len(items) < 200:
                             return rows
                         break
+                except aiohttp.ClientResponseError:
+                    raise
                 except Exception:
                     if attempt == 2:
                         return rows
@@ -306,16 +338,22 @@ async def collect_all_investor_data(universe):
 
 def collect_benchmarks():
     print("[4/4] 벤치마크 지수(KOSPI, KOSDAQ) 시계열 수집 중...")
-    ks11 = fdr.DataReader('KS11', '2021-09-01')
-    kq11 = fdr.DataReader('KQ11', '2021-09-01')
-
-    ks11 = ks11[['Close']].rename(columns={'Close': 'KOSPI'})
-    kq11 = kq11[['Close']].rename(columns={'Close': 'KOSDAQ'})
-    bench = pd.concat([ks11, kq11], axis=1).sort_index()
-    bench.index.name = 'Date'
-    bench = bench.reset_index()
-    bench['date'] = pd.to_datetime(bench['Date']).dt.strftime('%Y-%m-%d')
-    bench = bench[['date', 'KOSPI', 'KOSDAQ']].dropna()
+    today = datetime.now(timezone(timedelta(hours=9))).date()
+    indices = []
+    for code, market in (("ks11", "KOSPI"), ("kq11", "KOSDAQ")):
+        frames = [read_krx_cache_csv(f"index/year_{code}/{year}.csv", ("Date", "Close"))
+                  for year in range(int(BENCHMARK_START[:4]), today.year + 1)]
+        frame = pd.concat(frames, ignore_index=True)
+        frame["date"] = pd.to_datetime(frame["Date"], format="%Y-%m-%d").dt.strftime("%Y-%m-%d")
+        frame[market] = pd.to_numeric(frame["Close"])
+        series = frame.loc[frame["date"] >= BENCHMARK_START].set_index("date")[market].sort_index()
+        if (series.empty or series.index[0] != BENCHMARK_START or series.index[-1] > today.isoformat()
+                or not series.index.is_unique or not (np.isfinite(series) & (series > 0)).all()):
+            raise ValueError(f"Invalid dates or close values in the {market} KRX cache")
+        indices.append(series)
+    if not indices[0].index.equals(indices[1].index):
+        raise ValueError("KOSPI and KOSDAQ trading dates differ in the KRX cache")
+    bench = pd.concat(indices, axis=1).reset_index()
     bench.to_parquet(os.path.join(DATA_DIR, "benchmarks.parquet"), index=False)
     bench.to_csv(os.path.join(DATA_DIR, "benchmarks.csv"), index=False)
     print(f"  벤치마크 수집 완료: {len(bench)} 거래일 ({bench['date'].min()} ~ {bench['date'].max()})")
@@ -323,9 +361,9 @@ def collect_benchmarks():
 
 
 def main():
-    universe, _ = build_universe()
+    benchmark = collect_benchmarks()
+    universe, _ = build_universe(benchmark["date"].iloc[-1])
     asyncio.run(collect_all_investor_data(universe))
-    collect_benchmarks()
     print("=== PHASE 1 & 2 원천 데이터 수집 완료 ===")
 
 

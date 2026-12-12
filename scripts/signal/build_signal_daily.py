@@ -5,7 +5,7 @@ GAEMI SIGNAL — 매일 갱신 (GitHub Actions에서 기존 원장 갱신 직후
   data/ledger_shards/*.parquet        기존 GAEMI INDEX 영속 원장 (KRX/NXT 개인 순매수, 외국인·기관 KRX)
   data/signal/signal_table.json       장기 백테스트(2010~)로 만든 유사 사례 조회표
   data/signal/market_gauge_history.csv 시장 게이지 과거 값(2010~)
-  FinanceDataReader StockListing('KRX') 오늘 시가총액·시장 구분 (실패 시 universe.parquet)
+  FinanceDataReader 공개 KRX 캐시 원장 기준일 시가총액·시장 구분 (실패 시 universe.parquet)
 출력
   docs/data/signal_today.json / .js   오늘의 GAEMI SIGNAL 화면 데이터
   data/signal/market_gauge_history.csv (오늘 값 추가)
@@ -28,6 +28,7 @@ DATA = os.path.join(BASE, "data")
 SIG = os.path.join(DATA, "signal")
 DOCS = os.path.join(BASE, "docs", "data")
 from ledger_loader import load_raw_ledger  # noqa: E402
+from collect_data import read_market_cap_snapshot  # noqa: E402
 
 NC = 54
 
@@ -61,7 +62,7 @@ def load_panel(days=150):
     return W
 
 
-def market_caps(codes, close_today):
+def market_caps(codes, close_today, as_of):
     def _fill(df, src):
         if "MarketId" in df.columns:
             df["Market"] = df["MarketId"].map({"STK": "KOSPI", "KSQ": "KOSDAQ"}).fillna(df["Market"])
@@ -78,16 +79,15 @@ def market_caps(codes, close_today):
         return df[cols], src
 
     try:
-        import FinanceDataReader as fdr
-        L = fdr.StockListing("KRX")
+        L = read_market_cap_snapshot(as_of)
         L = L[L["Code"].isin(codes)].drop_duplicates("Code").set_index("Code")
         if L.empty:
-            raise ValueError("StockListing(KRX) matched 0 codes")
-        return _fill(L, "FinanceDataReader StockListing(KRX) 당일")
+            raise ValueError("KRX cache snapshot matched 0 codes")
+        return _fill(L, f"FinanceDataReader KRX snapshot ({as_of})")
     except Exception as e:  # 네트워크 실패 시 저장된 유니버스
         u = pd.read_parquet(os.path.join(DATA, "universe.parquet"))
         u = u[u["Code"].isin(codes)].rename(columns={"MarketName": "Market"}).drop_duplicates("Code").set_index("Code")
-        return _fill(u, f"universe.parquet (StockListing 실패: {e})")
+        return _fill(u, f"universe.parquet (KRX 캐시 실패, 저장 자료 사용: {e})")
 
 
 def main():
@@ -97,7 +97,7 @@ def main():
     dates = W["ind"].index.tolist()
     today = dates[-1]
     codes = W["ind"].columns
-    mc, mc_src = market_caps(list(codes), W["reg_close"].loc[today])
+    mc, mc_src = market_caps(list(codes), W["reg_close"].loc[today], today)
     names = mc["Name"].reindex(codes)
     market = mc["Market"].reindex(codes)
     mcap = pd.to_numeric(mc["Marcap"].reindex(codes), errors="coerce").astype(float)
