@@ -26,7 +26,7 @@ import asyncio
 import aiohttp
 import pandas as pd
 import numpy as np
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from collect_data import (
     build_universe, collect_benchmarks, fetch_stock_history, save_benchmarks,
     save_universe, BASE_DIR, DATA_DIR,
@@ -380,6 +380,14 @@ def write_manifest(merge_stats, shard_hashes, failed_codes, mode, status="SUCCES
     return manifest
 
 
+def benchmark_wait(bench, latest, mode, today):
+    """A delayed reference day is not evidence of a holiday or a fresh release."""
+    if mode != "daily" or latest >= today or bench["date"].iloc[-1] != latest:
+        return False
+    old = pd.read_parquet(os.path.join(DATA_DIR, "benchmarks.parquet"))
+    return old.reset_index(drop=True).equals(bench.reset_index(drop=True))
+
+
 def run_pipeline_update(mode="daily", skip_network=False):
     print(f"=== GAEMI 50 PURE 원장 업데이트 파이프라인 시작 (mode={mode}, skip_network={skip_network}) ===")
     existing_df = load_persistent_ledger()
@@ -398,6 +406,16 @@ def run_pipeline_update(mode="daily", skip_network=False):
         missing_dates = set(covered_dates.unique()) - set(bench["date"])
         if missing_dates:
             raise ValueError(f"KRX benchmark lost verified trading days: {sorted(missing_dates)[:5]}")
+        kst_today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+        if benchmark_wait(bench, existing_df["date"].max(), mode, kst_today):
+            msg = f"NO_NEW_RELEASE KRX references remain at {benchmark_date}. No listing or investor request."
+            print(msg)
+            if os.getenv("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                    print(msg, file=summary)
+            return {"publication_state": "NO_NEW_RELEASE", "data_as_of": benchmark_date,
+                    "investor_checked": False}
+
         universe_df, audit = build_universe(benchmark_date, persist=False)
         df_new, failed_codes = asyncio.run(fetch_incremental_or_backfill(universe_df, existing_df, mode=mode))
 

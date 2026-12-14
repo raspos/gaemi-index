@@ -116,5 +116,32 @@ class SnapshotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "partitions"):
             ledger.verify_shards([])
 
+
+    def test_prior_day_unchanged_only_blocks_daily_fanout(self):
+        previous = pd.DataFrame({"date": ["2026-12-11"], "KOSPI": [100.], "KOSDAQ": [200.]})
+        last, today = "2026-12-11", "2026-12-14"
+        with patch.object(pd, "read_parquet", return_value=previous):
+            self.assertTrue(ledger.benchmark_wait(previous, last, "daily", today))
+            self.assertFalse(ledger.benchmark_wait(previous, last, "full-audit", today))
+            self.assertFalse(ledger.benchmark_wait(previous, last, "daily", last))
+            self.assertFalse(ledger.benchmark_wait(previous.assign(KOSPI=[101.]), last, "daily", today))
+            self.assertFalse(ledger.benchmark_wait(previous.assign(date=[today]), last, "daily", today))
+
+    def test_wait_without_touching_market_inputs(self):
+        old = pd.DataFrame({"date": ["2025-01-03"], "code": ["000020"]})
+        bench = pd.DataFrame({"date": ["2025-01-03"], "KOSPI": [100.], "KOSDAQ": [200.]})
+        with patch.object(ledger, "load_persistent_ledger", return_value=old), \
+             patch.object(ledger, "collect_benchmarks", return_value=bench), \
+             patch.object(pd, "read_parquet", return_value=bench), \
+             patch.object(ledger, "build_universe") as listing, \
+             patch.object(ledger, "fetch_incremental_or_backfill") as collector, \
+             patch.object(ledger, "write_manifest") as output:
+            result = ledger.run_pipeline_update()
+        self.assertEqual(result["publication_state"], "NO_NEW_RELEASE")
+        self.assertFalse(result["investor_checked"])
+        for stage in (listing, collector, output):
+            stage.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
