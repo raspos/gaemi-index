@@ -1728,7 +1728,7 @@
       },
       {
         "date": "2025-09-02",
-        "text": "한화오션 비중 축소 (-3.3%p)"
+        "text": "삼성전자 비중 축소 (-3.3%p)"
       },
       {
         "date": "2025-09-03",
@@ -29036,15 +29036,6 @@
           "in_top10": true
         },
         {
-          "code": "047810",
-          "name": "한국항공우주",
-          "sector": "기계/중공업",
-          "contrib": 0.22,
-          "share_now": 3.15,
-          "share_prev": 2.93,
-          "in_top10": true
-        },
-        {
           "code": "010120",
           "name": "LS ELECTRIC",
           "sector": "기타",
@@ -29054,12 +29045,12 @@
           "in_top10": true
         },
         {
-          "code": "000720",
-          "name": "현대건설",
-          "sector": "기타",
-          "contrib": -0.21,
-          "share_now": 2.2,
-          "share_prev": 2.41,
+          "code": "047810",
+          "name": "한국항공우주",
+          "sector": "기계/중공업",
+          "contrib": 0.22,
+          "share_now": 3.15,
+          "share_prev": 2.93,
           "in_top10": true
         },
         {
@@ -29069,6 +29060,15 @@
           "contrib": 0.21,
           "share_now": 3.11,
           "share_prev": 2.9,
+          "in_top10": true
+        },
+        {
+          "code": "000720",
+          "name": "현대건설",
+          "sector": "기타",
+          "contrib": -0.21,
+          "share_now": 2.2,
+          "share_prev": 2.41,
           "in_top10": true
         },
         {
@@ -29419,12 +29419,12 @@
           "in_top10": true
         },
         {
-          "code": "000270",
-          "name": "기아",
-          "sector": "자동차/부품",
+          "code": "086520",
+          "name": "에코프로",
+          "sector": "2차전지",
           "contrib": -0.2,
-          "share_now": 2.78,
-          "share_prev": 2.98,
+          "share_now": 2.21,
+          "share_prev": 2.41,
           "in_top10": true
         }
       ],
@@ -31869,12 +31869,12 @@
           "in_top10": true
         },
         {
-          "code": "042660",
-          "name": "한화오션",
+          "code": "010120",
+          "name": "LS ELECTRIC",
           "sector": "기타",
           "contrib": -0.04,
-          "share_now": 2.03,
-          "share_prev": 2.07,
+          "share_now": 2.69,
+          "share_prev": 2.73,
           "in_top10": true
         }
       ],
@@ -32534,21 +32534,21 @@
           "in_top10": true
         },
         {
-          "code": "012330",
-          "name": "현대모비스",
-          "sector": "자동차/부품",
-          "contrib": 0.23,
-          "share_now": 1.8,
-          "share_prev": 1.57,
-          "in_top10": true
-        },
-        {
           "code": "005380",
           "name": "현대차",
           "sector": "자동차/부품",
           "contrib": -0.23,
           "share_now": 1.59,
           "share_prev": 1.82,
+          "in_top10": true
+        },
+        {
+          "code": "012330",
+          "name": "현대모비스",
+          "sector": "자동차/부품",
+          "contrib": 0.23,
+          "share_now": 1.8,
+          "share_prev": 1.57,
           "in_top10": true
         },
         {
@@ -33264,12 +33264,12 @@
           "in_top10": true
         },
         {
-          "code": "042660",
-          "name": "한화오션",
+          "code": "010140",
+          "name": "삼성중공업",
           "sector": "기타",
-          "contrib": -0.15,
-          "share_now": 1.4,
-          "share_prev": 1.55,
+          "contrib": 0.15,
+          "share_now": 1.95,
+          "share_prev": 1.8,
           "in_top10": true
         }
       ],
@@ -38199,13 +38199,13 @@
           "in_top10": false
         },
         {
-          "code": "036930",
-          "name": "주성엔지니어링",
-          "sector": "기계/중공업",
-          "contrib": 1.04,
-          "share_now": 1.04,
-          "share_prev": 0.0,
-          "in_top10": true
+          "code": "010140",
+          "name": "삼성중공업",
+          "sector": "기타",
+          "contrib": -1.04,
+          "share_now": 0.0,
+          "share_prev": 1.04,
+          "in_top10": false
         }
       ],
       "sector_shares": [
@@ -39252,21 +39252,21 @@
           "in_top10": true
         },
         {
-          "code": "012330",
-          "name": "현대모비스",
-          "sector": "자동차/부품",
-          "contrib": 0.82,
-          "share_now": 5.04,
-          "share_prev": 4.22,
-          "in_top10": true
-        },
-        {
           "code": "034020",
           "name": "두산에너빌리티",
           "sector": "기계/중공업",
           "contrib": 0.82,
           "share_now": 2.64,
           "share_prev": 1.82,
+          "in_top10": true
+        },
+        {
+          "code": "012330",
+          "name": "현대모비스",
+          "sector": "자동차/부품",
+          "contrib": 0.82,
+          "share_now": 5.04,
+          "share_prev": 4.22,
           "in_top10": true
         }
       ],
@@ -39772,19 +39772,19 @@
           "diff": -1.49
         },
         {
-          "code": "207940",
-          "name": "삼성바이오로직스",
-          "sector": "바이오/제약",
-          "current_share": 0.16,
-          "prior_share": 1.41,
-          "diff": -1.25
-        },
-        {
           "code": "042660",
           "name": "한화오션",
           "sector": "기타",
           "current_share": 0.26,
           "prior_share": 1.51,
+          "diff": -1.25
+        },
+        {
+          "code": "207940",
+          "name": "삼성바이오로직스",
+          "sector": "바이오/제약",
+          "current_share": 0.16,
+          "prior_share": 1.41,
           "diff": -1.25
         }
       ],
@@ -39969,12 +39969,12 @@
           "in_top10": true
         },
         {
-          "code": "012330",
-          "name": "현대모비스",
-          "sector": "자동차/부품",
+          "code": "034020",
+          "name": "두산에너빌리티",
+          "sector": "기계/중공업",
           "contrib": -0.34,
-          "share_now": 4.13,
-          "share_prev": 4.47,
+          "share_now": 2.3,
+          "share_prev": 2.64,
           "in_top10": true
         }
       ],
@@ -43488,12 +43488,12 @@
           "in_top10": true
         },
         {
-          "code": "042660",
-          "name": "한화오션",
-          "sector": "기타",
-          "contrib": 0.08,
-          "share_now": 0.77,
-          "share_prev": 0.69,
+          "code": "042700",
+          "name": "한미반도체",
+          "sector": "반도체",
+          "contrib": -0.08,
+          "share_now": 1.21,
+          "share_prev": 1.29,
           "in_top10": true
         }
       ],
@@ -44673,9 +44673,9 @@
           "diff": 0.62
         },
         {
-          "code": "028260",
-          "name": "삼성물산",
-          "sector": "기타",
+          "code": "006400",
+          "name": "삼성SDI",
+          "sector": "2차전지",
           "current_share": 0.6,
           "prior_share": 0.0,
           "diff": 0.6
@@ -44886,18 +44886,18 @@
           "in_top10": false
         },
         {
-          "code": "001440",
-          "name": "대한전선",
-          "sector": "기타",
+          "code": "240810",
+          "name": "원익IPS",
+          "sector": "기계/중공업",
           "contrib": 0.47,
           "share_now": 0.47,
           "share_prev": 0.0,
           "in_top10": true
         },
         {
-          "code": "240810",
-          "name": "원익IPS",
-          "sector": "기계/중공업",
+          "code": "001440",
+          "name": "대한전선",
+          "sector": "기타",
           "contrib": 0.47,
           "share_now": 0.47,
           "share_prev": 0.0,
@@ -45258,9 +45258,9 @@
           "in_top10": true
         },
         {
-          "code": "001440",
-          "name": "대한전선",
-          "sector": "기타",
+          "code": "240810",
+          "name": "원익IPS",
+          "sector": "기계/중공업",
           "contrib": -0.47,
           "share_now": 0.0,
           "share_prev": 0.47,
@@ -46297,21 +46297,21 @@
           "in_top10": true
         },
         {
-          "code": "042700",
-          "name": "한미반도체",
-          "sector": "반도체",
-          "contrib": -0.13,
-          "share_now": 1.26,
-          "share_prev": 1.39,
-          "in_top10": true
-        },
-        {
           "code": "403870",
           "name": "HPSP",
           "sector": "기계/중공업",
           "contrib": -0.13,
           "share_now": 0.68,
           "share_prev": 0.81,
+          "in_top10": true
+        },
+        {
+          "code": "042700",
+          "name": "한미반도체",
+          "sector": "반도체",
+          "contrib": -0.13,
+          "share_now": 1.26,
+          "share_prev": 1.39,
           "in_top10": true
         }
       ],
@@ -48076,12 +48076,12 @@
           "in_top10": true
         },
         {
-          "code": "042660",
-          "name": "한화오션",
-          "sector": "기타",
+          "code": "042700",
+          "name": "한미반도체",
+          "sector": "반도체",
           "contrib": -0.24,
-          "share_now": 0.98,
-          "share_prev": 1.22,
+          "share_now": 0.54,
+          "share_prev": 0.78,
           "in_top10": true
         }
       ],
@@ -48423,12 +48423,12 @@
           "in_top10": true
         },
         {
-          "code": "403870",
-          "name": "HPSP",
-          "sector": "기계/중공업",
+          "code": "010120",
+          "name": "LS ELECTRIC",
+          "sector": "기타",
           "contrib": 0.2,
-          "share_now": 1.0,
-          "share_prev": 0.8,
+          "share_now": 0.57,
+          "share_prev": 0.37,
           "in_top10": true
         }
       ],
@@ -50175,18 +50175,18 @@
           "in_top10": true
         },
         {
-          "code": "036930",
-          "name": "주성엔지니어링",
-          "sector": "기계/중공업",
+          "code": "010120",
+          "name": "LS ELECTRIC",
+          "sector": "기타",
           "contrib": -1.27,
           "share_now": 0.0,
           "share_prev": 1.27,
           "in_top10": false
         },
         {
-          "code": "010120",
-          "name": "LS ELECTRIC",
-          "sector": "기타",
+          "code": "036930",
+          "name": "주성엔지니어링",
+          "sector": "기계/중공업",
           "contrib": -1.27,
           "share_now": 0.0,
           "share_prev": 1.27,
@@ -52296,12 +52296,12 @@
           "in_top10": false
         },
         {
-          "code": "277810",
-          "name": "레인보우로보틱스",
-          "sector": "로봇/AI",
+          "code": "095610",
+          "name": "테스",
+          "sector": "기계/중공업",
           "contrib": 0.35,
-          "share_now": 1.16,
-          "share_prev": 0.81,
+          "share_now": 0.97,
+          "share_prev": 0.62,
           "in_top10": true
         }
       ],
@@ -52641,15 +52641,6 @@
           "in_top10": false
         },
         {
-          "code": "080220",
-          "name": "제주반도체",
-          "sector": "반도체",
-          "contrib": 0.67,
-          "share_now": 0.67,
-          "share_prev": 0.0,
-          "in_top10": true
-        },
-        {
           "code": "010060",
           "name": "OCI홀딩스",
           "sector": "금융/지주",
@@ -52657,6 +52648,15 @@
           "share_now": 0.0,
           "share_prev": 0.67,
           "in_top10": false
+        },
+        {
+          "code": "080220",
+          "name": "제주반도체",
+          "sector": "반도체",
+          "contrib": 0.67,
+          "share_now": 0.67,
+          "share_prev": 0.0,
+          "in_top10": true
         }
       ],
       "sector_shares": [
@@ -58799,7 +58799,7 @@
       "top_pct_1y": 84.1,
       "diff_from_med_1y": -26.2,
       "sample_count_1y": 252,
-      "summary": "개인 순매수 집중도가 전일 대비 +1.4%p 상승한 33.7%를 기록했습니다. 삼성전기(+1.5%p)과 한화에어로스페이스(+1.2%p)의 순매수 비중이 확대되면서 상위 10종목 집중도가 높아졌습니다.",
+      "summary": "개인 순매수 집중도가 전일 대비 +1.4%p 상승한 33.7%를 기록했습니다. 삼성전기(+1.5%p)과 HLB(+1.2%p)의 순매수 비중이 확대되면서 상위 10종목 집중도가 높아졌습니다.",
       "top10": [
         {
           "rank": 1,
@@ -58932,13 +58932,13 @@
           "in_top10": false
         },
         {
-          "code": "047810",
-          "name": "한국항공우주",
-          "sector": "기계/중공업",
-          "contrib": -1.19,
-          "share_now": 0.0,
-          "share_prev": 1.19,
-          "in_top10": false
+          "code": "028300",
+          "name": "HLB",
+          "sector": "바이오/제약",
+          "contrib": 1.19,
+          "share_now": 1.19,
+          "share_prev": 0.0,
+          "in_top10": true
         },
         {
           "code": "012450",
@@ -58950,13 +58950,13 @@
           "in_top10": true
         },
         {
-          "code": "028300",
-          "name": "HLB",
-          "sector": "바이오/제약",
-          "contrib": 1.19,
-          "share_now": 1.19,
-          "share_prev": 0.0,
-          "in_top10": true
+          "code": "047810",
+          "name": "한국항공우주",
+          "sector": "기계/중공업",
+          "contrib": -1.19,
+          "share_now": 0.0,
+          "share_prev": 1.19,
+          "in_top10": false
         },
         {
           "code": "196170",
@@ -59651,21 +59651,21 @@
           "in_top10": true
         },
         {
-          "code": "011070",
-          "name": "LG이노텍",
-          "sector": "전자부품/IT",
-          "contrib": 0.18,
-          "share_now": 3.36,
-          "share_prev": 3.18,
-          "in_top10": true
-        },
-        {
           "code": "017670",
           "name": "SK텔레콤",
           "sector": "엔터/미디어",
           "contrib": -0.18,
           "share_now": 1.79,
           "share_prev": 1.97,
+          "in_top10": true
+        },
+        {
+          "code": "011070",
+          "name": "LG이노텍",
+          "sector": "전자부품/IT",
+          "contrib": 0.18,
+          "share_now": 3.36,
+          "share_prev": 3.18,
           "in_top10": true
         }
       ],
@@ -68427,15 +68427,6 @@
           "in_top10": true
         },
         {
-          "code": "402340",
-          "name": "SK스퀘어",
-          "sector": "금융/지주",
-          "contrib": -1.85,
-          "share_now": 0.0,
-          "share_prev": 1.85,
-          "in_top10": false
-        },
-        {
           "code": "010140",
           "name": "삼성중공업",
           "sector": "기타",
@@ -68443,6 +68434,15 @@
           "share_now": 1.85,
           "share_prev": 0.0,
           "in_top10": true
+        },
+        {
+          "code": "402340",
+          "name": "SK스퀘어",
+          "sector": "금융/지주",
+          "contrib": -1.85,
+          "share_now": 0.0,
+          "share_prev": 1.85,
+          "in_top10": false
         },
         {
           "code": "000150",
@@ -77589,21 +77589,21 @@
           "in_top10": true
         },
         {
-          "code": "009150",
-          "name": "삼성전기",
-          "sector": "전자부품/IT",
-          "contrib": 1.07,
-          "share_now": 20.34,
-          "share_prev": 19.27,
-          "in_top10": true
-        },
-        {
           "code": "005930",
           "name": "삼성전자",
           "sector": "반도체",
           "contrib": -1.07,
           "share_now": 30.25,
           "share_prev": 31.32,
+          "in_top10": true
+        },
+        {
+          "code": "009150",
+          "name": "삼성전기",
+          "sector": "전자부품/IT",
+          "contrib": 1.07,
+          "share_now": 20.34,
+          "share_prev": 19.27,
           "in_top10": true
         },
         {
@@ -79359,15 +79359,6 @@
           "in_top10": true
         },
         {
-          "code": "222800",
-          "name": "심텍",
-          "sector": "전자부품/IT",
-          "contrib": -2.38,
-          "share_now": 1.7,
-          "share_prev": 4.08,
-          "in_top10": true
-        },
-        {
           "code": "007660",
           "name": "이수페타시스",
           "sector": "전자부품/IT",
@@ -79375,6 +79366,15 @@
           "share_now": 0.0,
           "share_prev": 2.38,
           "in_top10": false
+        },
+        {
+          "code": "222800",
+          "name": "심텍",
+          "sector": "전자부품/IT",
+          "contrib": -2.38,
+          "share_now": 1.7,
+          "share_prev": 4.08,
+          "in_top10": true
         },
         {
           "code": "000150",

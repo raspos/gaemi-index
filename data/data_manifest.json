@@ -1,11 +1,11 @@
 {
   "status": "VERIFIED",
-  "update_mode": "full-audit",
+  "update_mode": "daily",
   "data_as_of": "2026-12-11",
-  "completed_at": "2026-12-13 07:43:56",
+  "completed_at": "2026-12-14 04:27:58",
   "ledger_version": "v4.20261211",
-  "ledger_combined_sha256": "84cc7b2a942910c18915eb069c2e3aa858b8892871e70e83a33264db3b1aee15",
-  "git_commit_sha": "e60677f5159274250c916ba2e6872fdc2c71418d",
+  "ledger_combined_sha256": "ba105abb98d370c726967a8d6ee5f8faf27cae226c60d8e2e58d74bb8865a89c",
+  "git_commit_sha": "f03c176b0ce748d0b6c7cffe75cbab3953b660ee",
   "index_engine_version": "GAEMI_50_PURE_PHASE4_v1.0",
   "collected_stock_count": 2713,
   "latest_date_stock_count": 2548,
@@ -46,8 +46,8 @@
     },
     "trades_2026.parquet": {
       "rows": 575844,
-      "size_bytes": 15147911,
-      "sha256": "fa69d0199427e3e1d76dd8a0a13cd163a5abd13e4e8173ed724e97527bbf1fc9"
+      "size_bytes": 15147843,
+      "sha256": "fc6495cb64f882ba3076a85678b4d92de5cd829ed14f24d7f41bfec2dfd482c7"
     }
   }
 }
