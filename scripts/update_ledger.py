@@ -27,7 +27,10 @@ import aiohttp
 import pandas as pd
 import numpy as np
 from datetime import datetime
-from collect_data import build_universe, collect_benchmarks, fetch_stock_history, BASE_DIR, DATA_DIR
+from collect_data import (
+    build_universe, collect_benchmarks, fetch_stock_history, save_benchmarks,
+    save_universe, BASE_DIR, DATA_DIR,
+)
 
 SHARDS_DIR = os.path.join(DATA_DIR, "ledger_shards")
 MANIFEST_PATH = os.path.join(DATA_DIR, "data_manifest.json")
@@ -327,11 +330,15 @@ def run_pipeline_update(mode="daily", skip_network=False):
         df_new = pd.DataFrame(columns=RAW_COLS)
         failed_codes = []
     else:
-        bench = collect_benchmarks()
+        bench = collect_benchmarks(persist=False)
         benchmark_date = bench["date"].iloc[-1]
         if benchmark_date < existing_df["date"].max():
             raise ValueError(f"KRX benchmark snapshot {benchmark_date} is older than the verified ledger")
-        universe_df, _ = build_universe(benchmark_date)
+        covered_dates = existing_df.loc[existing_df["date"] >= bench["date"].iloc[0], "date"]
+        missing_dates = set(covered_dates.unique()) - set(bench["date"])
+        if missing_dates:
+            raise ValueError(f"KRX benchmark lost verified trading days: {sorted(missing_dates)[:5]}")
+        universe_df, audit = build_universe(benchmark_date, persist=False)
         df_new, failed_codes = asyncio.run(fetch_incremental_or_backfill(universe_df, existing_df, mode=mode))
 
     print("  [2/4] 기존 원장과 증분 병합 및 무결성·완전성 검증 중...")
@@ -345,6 +352,10 @@ def run_pipeline_update(mode="daily", skip_network=False):
                 f"missing from investor data={sorted(expected_dates - observed_dates)}, "
                 f"missing from benchmark={sorted(observed_dates - expected_dates)}"
             )
+
+        # Only publish source inputs after both trading calendars and the merged ledger agree.
+        save_benchmarks(bench)
+        save_universe(universe_df, audit)
 
     print("  [3/4] 연도별 영속 샤드 원장 원자적(Atomic) 저장 중...")
     shard_hashes = save_sharded_ledger_atomic(combined_df)

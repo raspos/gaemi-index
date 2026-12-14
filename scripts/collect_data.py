@@ -8,6 +8,7 @@ PHASE 1 & 2: GAEMI INDEX 데이터 확보, 품질 감사 및 개인 순매수 �
   3) KOSPI / KOSDAQ 지수 일별 시계열 (동일 공개 KRX 캐시)
 """
 
+import csv
 import os
 import sys
 import time
@@ -31,7 +32,19 @@ BENCHMARK_START = "2021-09-01"
 def read_krx_cache_csv(path, required_columns, dtype=None):
     response = requests.get(f"{KRX_CACHE_URL}/{path}", timeout=20)
     response.raise_for_status()
-    frame = pd.read_csv(BytesIO(response.content), encoding="utf-8-sig", dtype=dtype)
+    # Maintenance pages can return HTTP 200 and a table-shaped body.
+    payload = response.content
+    prefix = payload[:512].decode("utf-8-sig", errors="ignore").lstrip()
+    if "html" in response.headers.get("Content-Type", "").lower() or prefix.startswith("<"):
+        raise ValueError(f"KRX cache returned HTML instead of CSV (possible maintenance): {path}")
+    if not payload.strip():
+        raise ValueError(f"Empty KRX cache response: {path}")
+    header = next(csv.reader([payload.split(b"\n", 1)[0].decode("utf-8-sig")]))
+    if len(header) != len(set(header)):
+        raise ValueError(f"Duplicate CSV headers in KRX cache: {path}")
+    frame = pd.read_csv(BytesIO(payload), encoding="utf-8-sig", dtype=dtype)
+    if not isinstance(frame.index, pd.RangeIndex):
+        raise ValueError(f"Unexpected CSV field count in KRX cache: {path}")
     if frame.empty or not set(required_columns).issubset(frame.columns):
         raise ValueError(f"Empty KRX cache snapshot or missing columns: {path}")
     return frame
@@ -45,7 +58,7 @@ def read_market_cap_snapshot(as_of):
     )
 
 
-def build_universe(as_of):
+def build_universe(as_of, *, persist=True):
     print("[1/4] 종목 유니버스 구축 및 필터링 감사 중...")
     df_krx = read_market_cap_snapshot(as_of)
     df_desc = read_krx_cache_csv(
@@ -165,12 +178,16 @@ def build_universe(as_of):
         "final_universe_count": int(len(universe))
     }
     print("  유니버스 감사 결과:", json.dumps(audit_summary, ensure_ascii=False))
+    if persist:
+        save_universe(universe, audit_summary)
+    return universe, audit_summary
+
+
+def save_universe(universe, audit_summary):
     universe.to_parquet(os.path.join(DATA_DIR, "universe.parquet"), index=False)
     universe.to_csv(os.path.join(DATA_DIR, "universe.csv"), index=False, encoding="utf-8-sig")
     with open(os.path.join(DATA_DIR, "audit_summary.json"), "w", encoding="utf-8") as f:
         json.dump(audit_summary, f, ensure_ascii=False, indent=2)
-
-    return universe, audit_summary
 
 
 async def fetch_stock_history(session, sem, code, max_pages=7, min_date="2021-09-01"):
@@ -336,7 +353,7 @@ async def collect_all_investor_data(universe):
     return df
 
 
-def collect_benchmarks():
+def collect_benchmarks(*, persist=True):
     print("[4/4] 벤치마크 지수(KOSPI, KOSDAQ) 시계열 수집 중...")
     today = datetime.now(timezone(timedelta(hours=9))).date()
     indices = []
@@ -344,8 +361,12 @@ def collect_benchmarks():
         frames = [read_krx_cache_csv(f"index/year_{code}/{year}.csv", ("Date", "Close"))
                   for year in range(int(BENCHMARK_START[:4]), today.year + 1)]
         frame = pd.concat(frames, ignore_index=True)
+        if frame["Date"].isna().any() or not frame["Date"].astype(str).str.fullmatch(r"\d{4}-\d{2}-\d{2}").all():
+            raise ValueError(f"Invalid date field in the {market} KRX cache")
         frame["date"] = pd.to_datetime(frame["Date"], format="%Y-%m-%d").dt.strftime("%Y-%m-%d")
         frame[market] = pd.to_numeric(frame["Close"])
+        if (pd.to_datetime(frame["date"]).dt.weekday >= 5).any():
+            raise ValueError(f"Weekend trading date in the {market} KRX cache")
         series = frame.loc[frame["date"] >= BENCHMARK_START].set_index("date")[market].sort_index()
         if (series.empty or series.index[0] != BENCHMARK_START or series.index[-1] > today.isoformat()
                 or not series.index.is_unique or not (np.isfinite(series) & (series > 0)).all()):
@@ -354,10 +375,15 @@ def collect_benchmarks():
     if not indices[0].index.equals(indices[1].index):
         raise ValueError("KOSPI and KOSDAQ trading dates differ in the KRX cache")
     bench = pd.concat(indices, axis=1).reset_index()
-    bench.to_parquet(os.path.join(DATA_DIR, "benchmarks.parquet"), index=False)
-    bench.to_csv(os.path.join(DATA_DIR, "benchmarks.csv"), index=False)
+    if persist:
+        save_benchmarks(bench)
     print(f"  벤치마크 수집 완료: {len(bench)} 거래일 ({bench['date'].min()} ~ {bench['date'].max()})")
     return bench
+
+
+def save_benchmarks(bench):
+    bench.to_parquet(os.path.join(DATA_DIR, "benchmarks.parquet"), index=False)
+    bench.to_csv(os.path.join(DATA_DIR, "benchmarks.csv"), index=False)
 
 
 def main():
