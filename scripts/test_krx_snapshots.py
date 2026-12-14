@@ -86,5 +86,35 @@ class SnapshotTests(unittest.TestCase):
                     universe.assert_not_called()
 
 
+
+    def test_input_validation_and_revisions(self):
+        import tempfile
+        row = dict.fromkeys(ledger.RAW_COLS, 0)
+        row.update(code="000020", date="2026-12-11")
+        old = pd.DataFrame([row])
+        ledger.validate_values(old)
+        for patch_data in [{"code": ""}, {"date": "2026-12-12"}, {"close_price": -1},
+                           {"krx_ind_net_vol": 1}, {"krx_vol": 0.5}, {"reg_close": None}]:
+            with self.assertRaises(ValueError):
+                ledger.validate_values(pd.DataFrame([{**row, **patch_data}]))
+        revised = old.assign(nxt_close=55)
+        self.assertEqual(ledger.corrections(old, revised), 1)
+        self.assertEqual(ledger.corrections(old, old), 0)
+        with self.assertRaises(ValueError):
+            ledger.corrections(old, pd.concat([old, revised]))
+        with tempfile.TemporaryDirectory() as temp, patch.object(ledger, "DATA_DIR", temp):
+            bench = old[["date"]]
+            universe = old.rename(columns={"code": "Code"})
+            bench.to_parquet(temp + "/benchmarks.parquet")
+            universe.to_parquet(temp + "/universe.parquet")
+            stats = {"net_added_rows": 0, "modified_historical_records": 0}
+            self.assertEqual(ledger.publication_state(stats, bench, universe), "NO_NEW_RELEASE")
+            self.assertEqual(ledger.publication_state(stats, bench, universe.assign(reg_close=1)), "REFERENCE_REVISION")
+            self.assertEqual(ledger.publication_state({**stats, "net_added_rows": 1}, bench, universe), "CHANGED")
+
+    def test_missing_shards_fail_before_collection(self):
+        with self.assertRaisesRegex(ValueError, "partitions"):
+            ledger.verify_shards([])
+
 if __name__ == "__main__":
     unittest.main()

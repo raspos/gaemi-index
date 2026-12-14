@@ -206,9 +206,11 @@ async def fetch_stock_history(session, sem, code, max_pages=7, min_date="2021-09
                         if resp.status in (401, 403, 429):
                             resp.raise_for_status()
                         if resp.status != 200:
-                            break
+                            raise ValueError(f"unexpected stock history response {resp.status}")
                         data = await resp.json()
-                        items = data.get("items", [])
+                        items = data["items"]
+                        if not isinstance(items, list):
+                            raise ValueError("invalid stock history format")
                         if not items:
                             return rows
                         for it in items:
@@ -259,9 +261,11 @@ async def fetch_stock_history(session, sem, code, max_pages=7, min_date="2021-09
                         break
                 except aiohttp.ClientResponseError:
                     raise
-                except Exception:
+                except (aiohttp.ClientSSLError, aiohttp.ClientConnectorCertificateError):
+                    raise
+                except (asyncio.TimeoutError, aiohttp.ClientConnectionError):
                     if attempt == 2:
-                        return rows
+                        raise
                     await asyncio.sleep(0.3)
     return rows
 

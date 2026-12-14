@@ -59,6 +59,73 @@ def get_git_commit_sha():
         return "unknown"
 
 
+def verify_shards(paths):
+    """Validate the previous release before any provider request or local rewrite."""
+    with open(MANIFEST_PATH, encoding="utf-8") as source:
+        manifest = json.load(source)
+    expected = manifest["shards"]
+    first, last = 2021, int(manifest["data_as_of"][:4])
+    names = {f"trades_{year}.parquet" for year in range(first, last + 1)}
+    if manifest.get("status") != "VERIFIED" or names != set(expected) or names != {os.path.basename(p) for p in paths}:
+        raise ValueError("missing or unexpected ledger partitions")
+    frames = []
+    for path in paths:
+        name = os.path.basename(path)
+        info = expected[name]
+        if (os.path.islink(path) or os.path.getsize(path) != info["size_bytes"]
+                or compute_file_sha256(path) != info["sha256"]):
+            raise ValueError(f"previous ledger checksum mismatch: {name}")
+        frame = pd.read_parquet(path, columns=RAW_COLS)
+        if len(frame) != info["rows"] or frame.empty or frame.duplicated(["code", "date"]).any():
+            raise ValueError(f"invalid ledger keys: {name}")
+        validate_values(frame)
+        if not frame["date"].str.startswith(name[7:11] + "-").all():
+            raise ValueError(f"wrong year: {name}")
+        frames.append(frame)
+    sha = hashlib.sha256("".join(expected[n]["sha256"] for n in sorted(names)).encode()).hexdigest()
+    if (sha != manifest["ledger_combined_sha256"] or sum(len(df) for df in frames) != manifest["total_ledger_records"]
+            or max(df["date"].max() for df in frames) != manifest["data_as_of"]):
+        raise ValueError("ledger manifest mismatch")
+    return frames
+
+
+def validate_values(frame):
+    if frame[RAW_COLS].isna().any().any() or not frame["code"].str.fullmatch(r"[A-Z0-9]{6}").all():
+        raise ValueError("missing or invalid stock identifier or data")
+    dates = frame["date"].drop_duplicates()
+    if not dates.str.fullmatch(r"\d{4}-\d{2}-\d{2}").all() or (pd.to_datetime(dates, format="%Y-%m-%d").dt.dayofweek >= 5).any():
+        raise ValueError("invalid trading dates")
+    nonnegative = [key for key in RAW_COLS[2:] if "_net_" not in key]
+    if not all(pd.api.types.is_integer_dtype(frame[k]) for k in RAW_COLS[2:]) or (frame[nonnegative] < 0).any().any():
+        raise ValueError("invalid prices or volume")
+    if (frame.krx_ind_buy_vol - frame.krx_ind_sell_vol != frame.krx_ind_net_vol).any():
+        raise ValueError("KRX net volume reconciliation failed")
+
+
+def corrections(old, incoming):
+    keys = ["code", "date"]
+    fresh = incoming[RAW_COLS].drop_duplicates()
+    if fresh.duplicated(keys).any():
+        raise ValueError("conflicting observations for one security and trading date")
+    overlap = old[RAW_COLS].merge(fresh, on=keys, validate="one_to_one", suffixes=("_old", "_new"))
+    changed = np.zeros(len(overlap), dtype=bool)
+    for col in RAW_COLS[2:]:
+        changed |= (overlap[col + "_old"] != overlap[col + "_new"]).to_numpy()
+    return int(changed.sum())
+
+
+def publication_state(stats, benchmarks, universe):
+    if stats["net_added_rows"] or stats["modified_historical_records"]:
+        return "CHANGED"
+    for name, incoming, key in [("benchmarks", benchmarks, "date"), ("universe", universe, "Code")]:
+        old = pd.read_parquet(os.path.join(DATA_DIR, name + ".parquet"))
+        def normalized(frame):
+            return frame.sort_values(key).reset_index(drop=True).sort_index(axis=1)
+        if not normalized(old).equals(normalized(incoming)):
+            return "REFERENCE_REVISION"
+    return "NO_NEW_RELEASE"
+
+
 def load_persistent_ledger():
     """
     영속 저장소(data/ledger_shards/trades_YYYY.parquet)에서 기존 원장을 로드한다.
@@ -66,8 +133,8 @@ def load_persistent_ledger():
     """
     os.makedirs(SHARDS_DIR, exist_ok=True)
     shard_files = sorted([os.path.join(SHARDS_DIR, f) for f in os.listdir(SHARDS_DIR) if f.endswith(".parquet")])
-    if shard_files:
-        dfs = [pd.read_parquet(f, columns=RAW_COLS) for f in shard_files]
+    if shard_files or os.path.exists(MANIFEST_PATH):
+        dfs = verify_shards(shard_files)
         df = pd.concat(dfs, ignore_index=True)
         df.sort_values(["code", "date"], inplace=True, ignore_index=True)
         return df
@@ -119,17 +186,8 @@ def merge_and_validate_ledger(existing_df, new_df, universe_df, allow_no_new_dat
         modified_records = 0
     else:
         new_df = new_df[new_df["date"] >= "2021-09-01"].copy()
-        # 동일 (code, date)에 대해 원천 데이터 수정(종가 또는 거래량 정정) 건수 측정
-        overlap = pd.merge(
-            existing_df[["code", "date", "reg_close", "krx_ind_net_vol"]],
-            new_df[["code", "date", "reg_close", "krx_ind_net_vol"]].drop_duplicates(["code", "date"], keep="last"),
-            on=["code", "date"],
-            suffixes=("_old", "_new")
-        )
-        modified_records = int(
-            ((overlap["reg_close_old"] != overlap["reg_close_new"]) |
-             (overlap["krx_ind_net_vol_old"] != overlap["krx_ind_net_vol_new"])).sum()
-        )
+        validate_values(new_df)
+        modified_records = corrections(existing_df, new_df)
 
         combined = pd.concat([existing_df, new_df[RAW_COLS]], ignore_index=True)
         raw_concat_len = len(combined)
@@ -243,7 +301,7 @@ async def fetch_incremental_or_backfill(universe_df, existing_df, mode="daily", 
 
     print(f"[수집 시작] 모드={mode} | 기존 최신일={old_max_date} | 일별 증분 대상={len(active_codes)}종목 | 36개월 백필 대상={len(need_backfill)}종목")
 
-    sem = asyncio.Semaphore(80)
+    sem = asyncio.Semaphore(20)
     connector = aiohttp.TCPConnector(limit=100, ttl_dns_cache=300)
     fetched_rows = []
     failed_codes = []
@@ -293,6 +351,8 @@ def write_manifest(merge_stats, shard_hashes, failed_codes, mode, status="SUCCES
 
     manifest = {
         "status": status,
+        "run_id": os.getenv("GITHUB_RUN_ID"),
+        "event": os.getenv("GITHUB_EVENT_NAME"),
         "update_mode": mode,
         "data_as_of": merge_stats["new_max_date"],
         "completed_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -353,6 +413,13 @@ def run_pipeline_update(mode="daily", skip_network=False):
                 f"missing from benchmark={sorted(observed_dates - expected_dates)}"
             )
 
+        if failed_codes:
+            raise ValueError(f"incomplete stock coverage: {len(failed_codes)} missing")
+        result = publication_state(merge_stats, bench, universe_df)
+        if result == "NO_NEW_RELEASE":
+            print(f"NO_NEW_RELEASE {benchmark_date}: complete but unchanged ledger and references")
+            return {"publication_state": result}
+
         # Only publish source inputs after both trading calendars and the merged ledger agree.
         save_benchmarks(bench)
         save_universe(universe_df, audit)
@@ -372,7 +439,10 @@ if __name__ == "__main__":
     parser.add_argument("--skip-network", action="store_true", help="네트워크 수집 없이 기존 영속 샤드 검증 및 매니페스트만 갱신")
     args = parser.parse_args()
     try:
-        run_pipeline_update(mode=args.mode, skip_network=args.skip_network)
+        report = run_pipeline_update(mode=args.mode, skip_network=args.skip_network)
+        if os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                print("publish=" + ("false" if report.get("publication_state") == "NO_NEW_RELEASE" else "true"), file=output)
     except Exception as e:
         print(f"[FATAL] 원장 업데이트 실패 (기존 정상 원장 유지됨): {e}", file=sys.stderr)
         sys.exit(1)

@@ -61,10 +61,16 @@ jobs:
           fi
 
       - name: Step 1~6. Load persistent ledger, incremental fetch, merge & integrity check
+        id: ledger
         run: |
           python scripts/update_ledger.py --mode ${{ steps.mode_step.outputs.mode }}
 
+      - name: NO_NEW_RELEASE
+        if: steps.ledger.outputs.publish == 'false'
+        run: echo 'Verified unchanged market data. No index publication.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Step 7~9. Calculate GAEMI 50 PURE, GAEMI 100, benchmarks, downside vulnerability & concentration
+        if: steps.ledger.outputs.publish == 'true'
         run: |
           python scripts/build_phase2_analytics.py
           python scripts/audit_phase3_reliability.py
@@ -82,16 +88,19 @@ jobs:
           python scripts/fetch_gaemi_news.py || true
 
       - name: Step 9-1b. Update GAEMI SIGNAL daily data & web bundles (실패해도 GAEMI 50 갱신은 계속)
+        if: steps.ledger.outputs.publish == 'true'
         continue-on-error: true
         run: |
           python scripts/signal/build_signal_daily.py
           python scripts/signal/build_web_bundle.py
 
       - name: Step 9-2. Assemble final web bundles (no duplicate backtest)
+        if: steps.ledger.outputs.publish == 'true'
         run: |
           python scripts/build_phase2_analytics.py --bundle-only
 
       - name: Step 10~11. Verify pipeline integrity, JSON strict syntax, and version alignment
+        if: steps.ledger.outputs.publish == 'true'
         run: |
           python scripts/verify_pipeline.py
 

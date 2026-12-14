@@ -47,7 +47,7 @@ def run_verification():
     ledger_df = load_persistent_ledger()
     check(
         "테스트 A (첫 실행 — 영속 샤드 원장 복구)",
-        len(shard_files) == 6 and len(ledger_df) == manifest["total_ledger_records"] and len(ledger_df) >= 2390000,
+        set(shard_files) == set(manifest["shards"]) and len(ledger_df) == manifest["total_ledger_records"] and len(ledger_df) >= 2390000,
         f"연도별 샤드={len(shard_files)}개({', '.join(shard_files)}), 복구 레코드={len(ledger_df):,}행 (매니페스트 일치)"
     )
 
@@ -55,7 +55,7 @@ def run_verification():
     latest_dt = ledger_df["date"].max()
     sample_latest = ledger_df[ledger_df["date"] == latest_dt].copy()
     sample_next_day = sample_latest.copy()
-    next_test_dt = (pd.to_datetime(latest_dt) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    next_test_dt = (pd.to_datetime(latest_dt) + pd.offsets.BDay(1)).strftime("%Y-%m-%d")
     sample_next_day["date"] = next_test_dt
     merged_b, stats_b = merge_and_validate_ledger(ledger_df, sample_next_day, universe)
     old_rows_preserved = (len(merged_b[merged_b["date"] <= latest_dt]) == len(ledger_df))
@@ -169,13 +169,17 @@ def run_verification():
     dd_audit_path = os.path.join(DATA_DIR, "drawdown_audit_report.json")
     dd_audit = json.load(open(dd_audit_path, encoding="utf-8")) if os.path.exists(dd_audit_path) else {}
 
+    audited = dd_audit["universe_audit"]
     dd_ok = (
+        dd_audit["data_as_of"] == manifest["data_as_of"] and
+        audited["eligible_kospi"] + audited["eligible_kosdaq"] == audited["eligible_comparison_sample"] and
+        0 < audited["eligible_comparison_sample"] <= audited["active_common_stocks"] and
         dd_data.get("data_as_of") == manifest["data_as_of"] and
         dd_data.get("base_start_date") == "2025-06-02" and
         "KOSPI" in dd_data.get("benchmarks", {}) and
         "KOSDAQ" in dd_data.get("benchmarks", {}) and
-        dd_data.get("market_summary", {}).get("KOSPI", {}).get("total_stocks") == 794 and
-        dd_data.get("market_summary", {}).get("KOSDAQ", {}).get("total_stocks") == 1644 and
+        dd_data.get("market_summary", {}).get("KOSPI", {}).get("total_stocks") == audited["eligible_kospi"] > 0 and
+        dd_data.get("market_summary", {}).get("KOSDAQ", {}).get("total_stocks") == audited["eligible_kosdaq"] > 0 and
         len(dd_data.get("retail_top50_drawdown", {}).get("stocks", [])) == 50 and
         len(dd_data.get("timeseries", [])) >= 360 and
         "PASS" in dd_audit.get("corporate_actions_audit", {}).get("verification_status", "")
