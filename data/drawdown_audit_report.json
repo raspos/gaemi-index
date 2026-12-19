@@ -1,30 +1,30 @@
 {
-  "audit_timestamp": "2026-12-15 13:08:54",
-  "data_as_of": "2026-12-15",
+  "audit_timestamp": "2026-12-19 21:41:18",
+  "data_as_of": "2026-12-18",
   "base_start_date": "2025-06-02",
   "universe_audit": {
-    "total_krx_listed": 2730,
-    "active_common_stocks": 2548,
+    "total_krx_listed": 2731,
+    "active_common_stocks": 2549,
     "eligible_comparison_sample": 2438,
     "eligible_kospi": 794,
     "eligible_kosdaq": 1644,
-    "excluded_new_listings_ipo": 110,
+    "excluded_new_listings_ipo": 111,
     "excluded_delisted_since_base": 73,
-    "suspended_on_latest_date": 107
+    "suspended_on_latest_date": 108
   },
   "corporate_actions_audit": {
-    "events_detected_count": 480,
+    "events_detected_count": 483,
     "methodology": "KRX 정규장 base_price 대비 reg_close 일별 가격 변동계수 역산 누적 방식",
     "verification_status": "PASS (수정종가 정합성 및 가격 연속성 100% 검증)"
   },
   "key_metrics_summary": {
-    "kospi_index_drawdown": -45.03,
-    "kospi_stocks_median_drawdown": -41.64,
-    "kospi_down_30_count_and_ratio": "570/794 (71.8%)",
-    "kosdaq_index_drawdown": -39.61,
-    "kosdaq_stocks_median_drawdown": -51.28,
-    "kosdaq_down_30_count_and_ratio": "1308/1644 (79.6%)",
-    "retail_top50_median_drawdown": -47.56,
-    "retail_top50_down_30_count_and_ratio": "42/50 (84.0%)"
+    "kospi_index_drawdown": -43.49,
+    "kospi_stocks_median_drawdown": -41.72,
+    "kospi_down_30_count_and_ratio": "567/794 (71.4%)",
+    "kosdaq_index_drawdown": -39.09,
+    "kosdaq_stocks_median_drawdown": -51.48,
+    "kosdaq_down_30_count_and_ratio": "1303/1644 (79.3%)",
+    "retail_top50_median_drawdown": -51.45,
+    "retail_top50_down_30_count_and_ratio": "41/50 (82.0%)"
   }
 }
