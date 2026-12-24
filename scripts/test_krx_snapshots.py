@@ -1,4 +1,5 @@
 """Offline checks for the dated KRX cache. Never contact a market data provider."""
+import asyncio
 import unittest
 from contextlib import ExitStack
 from datetime import datetime
@@ -111,6 +112,66 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(ledger.publication_state(stats, bench, universe), "NO_NEW_RELEASE")
             self.assertEqual(ledger.publication_state(stats, bench, universe.assign(reg_close=1)), "REFERENCE_REVISION")
             self.assertEqual(ledger.publication_state({**stats, "net_added_rows": 1}, bench, universe), "CHANGED")
+
+    def test_investor_wait_requires_four_valid_feeds_and_only_today_absent(self):
+        days = ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"]
+        samples = {code: [(code, d, *([1, 1, 1, 1, 1, 0] + [1] * 8)) for d in days[:-1]]
+                   for code in ("000010", "000020", "000030", "000040")}
+        with self.assertRaises(ledger.InvestorPending):
+            ledger.check_investor_sample(samples, days, days[-1])
+        for broken in ([], samples["000010"][1:], samples["000010"] * 2,
+                       samples["000020"], [("000010", "2026-12-24", *([0] * 14))]):
+            with self.assertRaises(ValueError):
+                ledger.check_investor_sample(dict(samples, **{"000010": broken}), days, days[-1])
+        with self.assertRaises(ValueError):
+            ledger.check_investor_sample(samples, days, "2026-12-24")
+
+    def test_preflight_stops_before_fanout_and_reuses_ready_pages(self):
+        codes = [f"{i:06d}" for i in range(6)]
+        universe = pd.DataFrame({"Code": codes, "Status": "ACTIVE", "Marcap": range(1, 7),
+                                 "ListingDate": "2021-01-01",
+                                 "MarketName": ["KOSPI"] * 3 + ["KOSDAQ"] * 3})
+        days = ["2026-12-21", "2026-12-22", "2026-12-23"]
+        old = pd.DataFrame({"code": codes * 201, "date": days[0]})
+        for ready in (False, True):
+            seen = []
+
+            async def get(session, sem, code, **kwargs):
+                seen.append(code)
+                return [(code, d, *([0] * 14)) for d in (days if ready else days[:-1])]
+
+            with patch.object(ledger, "fetch_stock_history", side_effect=get):
+                task = ledger.fetch_incremental_or_backfill(universe, old, sample_days=days, today=days[-1])
+                if ready:
+                    rows, failed = asyncio.run(task)
+                    self.assertEqual(failed, [])
+                    self.assertEqual(len(rows), 18)
+                    self.assertCountEqual(seen, codes)
+                else:
+                    with self.assertRaises(ledger.InvestorPending):
+                        asyncio.run(task)
+                    self.assertCountEqual(seen, [codes[i] for i in (1, 2, 4, 5)])
+
+    def test_wait_never_updates_ledger_and_recovery_is_date_locked(self):
+        old = pd.DataFrame({"date": ["2026-12-18"], "code": ["000020"]})
+        bench = pd.DataFrame({"date": ["2026-12-18", "2026-12-21"]})
+        with ExitStack() as stack:
+            def mock(name, **kwargs):
+                return stack.enter_context(patch.object(ledger, name, **kwargs))
+            mock("load_persistent_ledger", return_value=old)
+            mock("collect_benchmarks", return_value=bench)
+            universe = mock("build_universe", return_value=(None, {}))
+            mock("fetch_incremental_or_backfill", side_effect=ledger.InvestorPending("pending"))
+            outputs = [mock(name) for name in ("merge_and_validate_ledger", "save_benchmarks",
+                                               "save_universe", "save_sharded_ledger_atomic", "write_manifest")]
+            with self.assertRaisesRegex(ValueError, "latest completed"):
+                ledger.run_pipeline_update(recover_through="2026-12-18")
+            universe.assert_not_called()
+            result = ledger.run_pipeline_update()
+            self.assertEqual(result, {"publication_state": "INVESTOR_PENDING",
+                                      "data_as_of": "2026-12-18", "pending_date": "2026-12-21"})
+            for stage in outputs:
+                stage.assert_not_called()
 
     def test_missing_shards_fail_before_collection(self):
         with self.assertRaisesRegex(ValueError, "partitions"):

@@ -19,6 +19,10 @@ on:
           - daily
           - full-audit
           - admin-daily
+      recover_through:
+        description: '원장만 복구할 때 최신 마감 거래일 YYYY-MM-DD 입력 (daily 전용, 당일·뉴스 제외)'
+        required: false
+        type: string
       slot:
         description: 'ADMIN 보완 전용 KST YYYY-MM-DDTHH:MM (일반 실행은 비워 둠)'
         required: false
@@ -76,12 +80,18 @@ jobs:
 
       - name: Step 1~6. Load persistent ledger, incremental fetch, merge & integrity check
         id: ledger
+        env:
+          RECOVER_THROUGH: ${{ github.event.inputs.recover_through }}
         if: steps.mode_step.outputs.mode == 'daily' || steps.mode_step.outputs.mode == 'full-audit'
         run: |
           python scripts/update_ledger.py --mode ${{ steps.mode_step.outputs.mode }}
 
+      - name: INVESTOR_PENDING
+        if: steps.ledger.outputs.state == 'INVESTOR_PENDING'
+        run: echo 'Investor preflight pending in both markets. No full collection, index calculation or deployment.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: NO_NEW_RELEASE
-        if: steps.ledger.outputs.publish == 'false'
+        if: steps.ledger.outputs.state == 'NO_NEW_RELEASE'
         run: echo 'Verified unchanged market data. No index publication.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Step 7~9. Calculate GAEMI 50 PURE, GAEMI 100, benchmarks, downside vulnerability & concentration
@@ -96,7 +106,8 @@ jobs:
           python scripts/build_drawdown_analytics.py
 
       - name: Step 9-1. Fetch news from 47 verified outlets (incremental merge & fail-safe)
-        if: steps.ledger.outcome == 'success' && github.event.inputs.mode != 'admin-daily'
+        if: steps.ledger.outcome == 'success' && steps.ledger.outputs.state != 'INVESTOR_PENDING' && github.event.inputs.mode != 'admin-daily' && github.event.inputs.recover_through == ''
+        id: news
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
@@ -121,7 +132,7 @@ jobs:
           python scripts/verify_pipeline.py
 
       - name: Step 12. Commit and push verified ledger shards and web data to GitHub Pages
-        if: steps.ledger.outcome == 'success'
+        if: steps.ledger.outputs.publish == 'true' || steps.news.outcome == 'success'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"

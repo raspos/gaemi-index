@@ -271,7 +271,33 @@ def merge_and_validate_ledger(existing_df, new_df, universe_df, allow_no_new_dat
     return combined, stats
 
 
-async def fetch_incremental_or_backfill(universe_df, existing_df, mode="daily", max_failure_ratio=0.10):
+class InvestorPending(Exception):
+    """The four sampled investor feeds have not reached today's KRX close."""
+
+
+def check_investor_sample(samples, days, today):
+    """Only a unanimous one-session lag can postpone the full daily read."""
+    if len(samples) != 4 or len(days) < 2:
+        raise ValueError("incomplete investor preflight")
+    latest = []
+    for code, rows in samples.items():
+        if not rows:
+            raise ValueError(f"empty investor preflight: {code}")
+        frame = pd.DataFrame(rows, columns=RAW_COLS)
+        validate_values(frame)
+        if not frame.code.eq(code).all() or not frame.date.is_unique:
+            raise ValueError(f"invalid investor preflight keys: {code}")
+        latest.append(frame.date.max())
+    if set(latest) == {days[-2]} and days[-1] == today:
+        previous = set(days[:-1])
+        if all(previous.issubset({row[1] for row in rows}) for rows in samples.values()):
+            raise InvestorPending(f"4/4 sampled feeds through {days[-2]}, awaiting {days[-1]}")
+    if max(latest) != days[-1]:
+        raise ValueError("investor preflight and KRX calendar differ")
+
+
+async def fetch_incremental_or_backfill(universe_df, existing_df, mode="daily", max_failure_ratio=0.10,
+                                        *, sample_days=(), today=None):
     """
     - mode == 'daily':
       1) 현재 상장 보통주(ACTIVE) 전수에 대해 1페이지(최근 200일 중 기존 마지막 거래일 이후) 증분 수집
@@ -310,6 +336,21 @@ async def fetch_incremental_or_backfill(universe_df, existing_df, mode="daily", 
     min_dt_daily = old_max_date if old_max_date else "2026-01-01"
 
     async with aiohttp.ClientSession(connector=connector) as session:
+        if sample_days:
+            # Two established large caps per market. Reuse the same first pages
+            # on success, then run the full, unchanged release checks.
+            mature = u_active[(u_active["obs_days"] > 200) & (u_active["Marcap"] > 0)]
+            samples = {}
+            for market in ("KOSPI", "KOSDAQ"):
+                pair = mature[mature["MarketName"] == market].nlargest(2, "Marcap")
+                if len(pair) != 2:
+                    raise ValueError(f"insufficient investor preflight coverage: {market}")
+                for code in pair["Code"]:
+                    samples[code] = await fetch_stock_history(session, sem, code, max_pages=1, min_date=min_dt_daily)
+            check_investor_sample(samples, sample_days, today)
+            for rows in samples.values():
+                fetched_rows.extend(rows)
+            active_codes = [code for code in active_codes if code not in samples]
         batch_size = 400
         for b_start in range(0, len(active_codes), batch_size):
             batch = active_codes[b_start:b_start + batch_size]
@@ -331,7 +372,7 @@ async def fetch_incremental_or_backfill(universe_df, existing_df, mode="daily", 
                     if r_list:
                         fetched_rows.extend(r_list)
 
-    fail_ratio = len(failed_codes) / max(len(active_codes), 1)
+    fail_ratio = len(failed_codes) / max(len(u_active), 1)
     print(f"[수집 완료] 소요={time.time()-t0:.1f}s | 수집 레코드={len(fetched_rows):,}건 | 미응답/거래없음={len(failed_codes)}종목 ({fail_ratio*100:.2f}%)")
 
     if fail_ratio > max_failure_ratio:
@@ -388,7 +429,7 @@ def benchmark_wait(bench, latest, mode, today):
     return old.reset_index(drop=True).equals(bench.reset_index(drop=True))
 
 
-def run_pipeline_update(mode="daily", skip_network=False):
+def run_pipeline_update(mode="daily", skip_network=False, *, recover_through=""):
     print(f"=== GAEMI 50 PURE 원장 업데이트 파이프라인 시작 (mode={mode}, skip_network={skip_network}) ===")
     existing_df = load_persistent_ledger()
     print(f"  [1/4] 직전 정상 원장 로드 완료: {len(existing_df):,}행, 종목={existing_df['code'].nunique():,}개, 기간={existing_df['date'].min()}~{existing_df['date'].max()}")
@@ -407,7 +448,15 @@ def run_pipeline_update(mode="daily", skip_network=False):
         if missing_dates:
             raise ValueError(f"KRX benchmark lost verified trading days: {sorted(missing_dates)[:5]}")
         kst_today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
-        if benchmark_wait(bench, existing_df["date"].max(), mode, kst_today):
+        last = existing_df["date"].max()
+        if recover_through:
+            if mode != "daily" or recover_through != benchmark_date or benchmark_date >= kst_today:
+                raise ValueError("recovery must target the latest completed prior KRX session")
+            if last == benchmark_date:
+                print(f"NO_NEW_RELEASE {last}: already verified; no investor requests")
+                return {"publication_state": "NO_NEW_RELEASE", "data_as_of": last,
+                        "investor_checked": False}
+        if benchmark_wait(bench, last, mode, kst_today):
             msg = f"NO_NEW_RELEASE KRX references remain at {benchmark_date}. No listing or investor request."
             print(msg)
             if os.getenv("GITHUB_STEP_SUMMARY"):
@@ -417,7 +466,14 @@ def run_pipeline_update(mode="daily", skip_network=False):
                     "investor_checked": False}
 
         universe_df, audit = build_universe(benchmark_date, persist=False)
-        df_new, failed_codes = asyncio.run(fetch_incremental_or_backfill(universe_df, existing_df, mode=mode))
+        days = bench["date"].tail(6).tolist() if mode == "daily" and benchmark_date > last else []
+        try:
+            df_new, failed_codes = asyncio.run(fetch_incremental_or_backfill(
+                universe_df, existing_df, mode=mode, sample_days=days, today=kst_today))
+        except InvestorPending as pending:
+            print(f"INVESTOR_PENDING {pending}. Keeping the verified ledger through {last}.")
+            return {"publication_state": "INVESTOR_PENDING", "data_as_of": last,
+                    "pending_date": benchmark_date}
 
     print("  [2/4] 기존 원장과 증분 병합 및 무결성·완전성 검증 중...")
     combined_df, merge_stats = merge_and_validate_ledger(existing_df, df_new, universe_df)
@@ -457,10 +513,15 @@ if __name__ == "__main__":
     parser.add_argument("--skip-network", action="store_true", help="네트워크 수집 없이 기존 영속 샤드 검증 및 매니페스트만 갱신")
     args = parser.parse_args()
     try:
-        report = run_pipeline_update(mode=args.mode, skip_network=args.skip_network)
+        report = run_pipeline_update(mode=args.mode, skip_network=args.skip_network,
+                                     recover_through=os.getenv("RECOVER_THROUGH", ""))
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                print("publish=" + ("false" if report.get("publication_state") == "NO_NEW_RELEASE" else "true"), file=output)
+                state = report.get("publication_state", report.get("status"))
+                if state not in {"NO_NEW_RELEASE", "INVESTOR_PENDING", "VERIFIED"}:
+                    raise ValueError("unknown ledger publication state")
+                print(f"state={state}", file=output)
+                print("publish=" + ("true" if state == "VERIFIED" else "false"), file=output)
     except Exception as e:
         print(f"[FATAL] 원장 업데이트 실패 (기존 정상 원장 유지됨): {e}", file=sys.stderr)
         sys.exit(1)
