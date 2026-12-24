@@ -1,59 +1,59 @@
 {
   "status": "VERIFIED",
-  "run_id": "50542722790",
-  "event": "schedule",
-  "update_mode": "full-audit",
-  "data_as_of": "2026-12-18",
-  "completed_at": "2026-12-19 21:40:00",
-  "ledger_version": "v4.20261218",
-  "ledger_combined_sha256": "f1549fde5545bd9ae9fe44397e48208b2c297885850db1d096a13283dd913599",
-  "git_commit_sha": "c59e8db082cb3f6a228154f3305dae906e8e0d65",
+  "run_id": "51473705734",
+  "event": "workflow_dispatch",
+  "update_mode": "daily",
+  "data_as_of": "2026-12-23",
+  "completed_at": "2026-12-24 00:35:01",
+  "ledger_version": "v4.20261223",
+  "ledger_combined_sha256": "d0a059ec4c940df12d46608e123522869fdc13e591f41b16c0cb9115a6ad762f",
+  "git_commit_sha": "f9a1b99548c037ec011c54bb9ee59bc929354c10",
   "index_engine_version": "GAEMI_50_PURE_PHASE4_v1.0",
-  "collected_stock_count": 2714,
-  "latest_date_stock_count": 2549,
+  "collected_stock_count": 2717,
+  "latest_date_stock_count": 2551,
   "full_36m_stocks_count": 1775,
-  "delisted_stocks_preserved": 165,
-  "total_ledger_records": 2443275,
-  "newly_added_records": 7645,
-  "dedup_removed_records": 495575,
-  "modified_historical_records": 177,
+  "delisted_stocks_preserved": 166,
+  "total_ledger_records": 2450925,
+  "newly_added_records": 7650,
+  "dedup_removed_records": 495553,
+  "modified_historical_records": 267,
   "duplicate_primary_keys": 0,
   "added_trading_dates": [
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18"
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
   ],
   "api_failed_stock_count": 0,
   "shards": {
     "trades_2021.parquet": {
       "rows": 137137,
-      "size_bytes": 3811715,
-      "sha256": "0421c25812830162f9400e76bdd630769960038fbc2b93296e3410bdc30535c6"
+      "size_bytes": 3811394,
+      "sha256": "6cee98177a6ccc2aa5c40f5d97ca143c4b6b7a372f4c5bce511d3621f779fa7a"
     },
     "trades_2022.parquet": {
       "rows": 416034,
-      "size_bytes": 9721011,
-      "sha256": "d6df79d3526c6e8fd5e49668bf3fb0f65cfa253ffd08a6d1d06c4ea60fff9215"
+      "size_bytes": 9719463,
+      "sha256": "6f4e6658a36c8572a821e7644ea82847dff4e43e4b3a76ce04219f08b2a5a267"
     },
     "trades_2023.parquet": {
       "rows": 424278,
-      "size_bytes": 10029689,
-      "sha256": "e8682fe4705a4e742b8d8ce49464cbbc17672063ecdbd91008b62b92d6a21ca8"
+      "size_bytes": 10029806,
+      "sha256": "ac39653ac5dc46629bd2163ce420c9884072dcf7362bd6cd45c6d1563e900c61"
     },
     "trades_2024.parquet": {
       "rows": 434939,
-      "size_bytes": 9963582,
-      "sha256": "e7ea6aec1213e30b847a4b545ae18bd09dbdb69d05af127a5322ad07270fd1a4"
+      "size_bytes": 9962242,
+      "sha256": "d0655a02cfdf83fb93c8a75eec7db8eb3338cb8ae9c88bf13690c1d5d092f729"
     },
     "trades_2025.parquet": {
       "rows": 442302,
-      "size_bytes": 12352312,
-      "sha256": "32e056a8c756181d884b2c0fc201acd919e7c440d752f706d09b46f5b6219c22"
+      "size_bytes": 12351482,
+      "sha256": "9d5ca86bba2e67d9c1ef4e19653b13a27e6c868ad9c4a369c0f8969122a209dd"
     },
     "trades_2026.parquet": {
-      "rows": 588585,
-      "size_bytes": 15442995,
-      "sha256": "7178e49eae790d5624404dfbeb0d0814a0b1f15546dd84dcc9134df99aff4bd2"
+      "rows": 596235,
+      "size_bytes": 15605320,
+      "sha256": "348f4613a2713149f3f864f9f6cbedf9bedb00eed3dc9522ff8a227c35ed71b9"
     }
   }
 }
