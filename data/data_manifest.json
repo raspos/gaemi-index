@@ -1,27 +1,25 @@
 {
   "status": "VERIFIED",
-  "run_id": "51473705734",
+  "run_id": "51584565795",
   "event": "workflow_dispatch",
   "update_mode": "daily",
-  "data_as_of": "2026-12-23",
-  "completed_at": "2026-12-24 00:35:01",
-  "ledger_version": "v4.20261223",
-  "ledger_combined_sha256": "d0a059ec4c940df12d46608e123522869fdc13e591f41b16c0cb9115a6ad762f",
-  "git_commit_sha": "f9a1b99548c037ec011c54bb9ee59bc929354c10",
+  "data_as_of": "2026-12-24",
+  "completed_at": "2026-12-24 12:27:48",
+  "ledger_version": "v4.20261224",
+  "ledger_combined_sha256": "586a381515f583d721b39f37de0aa03b6c7245498d184f679e69862e2bcebb6e",
+  "git_commit_sha": "0bd9dbd1a087a46f6dd003dfe962b248095d7f69",
   "index_engine_version": "GAEMI_50_PURE_PHASE4_v1.0",
-  "collected_stock_count": 2717,
-  "latest_date_stock_count": 2551,
+  "collected_stock_count": 2718,
+  "latest_date_stock_count": 2552,
   "full_36m_stocks_count": 1775,
   "delisted_stocks_preserved": 166,
-  "total_ledger_records": 2450925,
-  "newly_added_records": 7650,
-  "dedup_removed_records": 495553,
-  "modified_historical_records": 267,
+  "total_ledger_records": 2453477,
+  "newly_added_records": 2552,
+  "dedup_removed_records": 500713,
+  "modified_historical_records": 0,
   "duplicate_primary_keys": 0,
   "added_trading_dates": [
-    "2026-12-21",
-    "2026-12-22",
-    "2026-12-23"
+    "2026-12-24"
   ],
   "api_failed_stock_count": 0,
   "shards": {
@@ -51,9 +49,9 @@
       "sha256": "9d5ca86bba2e67d9c1ef4e19653b13a27e6c868ad9c4a369c0f8969122a209dd"
     },
     "trades_2026.parquet": {
-      "rows": 596235,
-      "size_bytes": 15605320,
-      "sha256": "348f4613a2713149f3f864f9f6cbedf9bedb00eed3dc9522ff8a227c35ed71b9"
+      "rows": 598787,
+      "size_bytes": 15671404,
+      "sha256": "6c525a85b611231cbe270e9865cfd0edd43e909588c56c8781422dc0e2fd9886"
     }
   }
 }

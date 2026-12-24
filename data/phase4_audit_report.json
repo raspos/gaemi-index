@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 00:35:27",
+  "generated_at": "2026-12-24 12:28:04",
   "section3_estimation_method_comparison": {
     "methods": {
       "plan_a": "A안 (공식 대표): 일별 순매수수량 × 당일 정규장 종가",
@@ -2000,33 +2000,33 @@
     ],
     "index_performance_comparison": {
       "plan_a_index": {
-        "current": 860.41,
-        "daily_change_pt": 1.43,
-        "daily_change_pct": 0.17,
-        "total_return_pct": -13.96,
+        "current": 855.75,
+        "daily_change_pt": -4.66,
+        "daily_change_pct": -0.54,
+        "total_return_pct": -14.42,
         "mdd_pct": -57.83,
-        "ann_volatility_pct": 39.29,
-        "corr_kospi": 0.768,
+        "ann_volatility_pct": 39.25,
+        "corr_kospi": 0.7679,
         "corr_kosdaq": 0.9411,
         "high": 1764.01,
         "low": 743.83
       },
       "plan_b_index": {
-        "current": 974.43,
-        "daily_change_pt": 2.6,
-        "daily_change_pct": 0.27,
-        "total_return_pct": -2.56,
+        "current": 972.06,
+        "daily_change_pt": -2.37,
+        "daily_change_pct": -0.24,
+        "total_return_pct": -2.79,
         "mdd_pct": -58.03,
-        "ann_volatility_pct": 40.62,
+        "ann_volatility_pct": 40.58,
         "corr_kospi": 0.7686,
-        "corr_kosdaq": 0.9417,
+        "corr_kosdaq": 0.9416,
         "high": 2023.56,
         "low": 788.31
       },
-      "final_index_diff_b_minus_a_pt": 114.02,
-      "total_return_diff_b_minus_a_pctp": 11.4,
-      "daily_return_correlation_a_vs_b": 0.99395,
-      "stability_evaluation": "9개 분기 전체 적격 후보군에서 A안과 B안으로 상위 50개를 각각 독립 선정한 결과, 2026 Q4 공통 종목은 47/50개(94.0%)이며 9개 분기 평균 공통 종목 수는 46.3/50개(92.7%)입니다. 전체 기간 누적 수익률은 A안 -13.96%(860.41pt) vs B안 -2.56%(974.43pt)로 수익률 차이는 11.40%p, 일간 수익률 상관계수는 0.99395입니다. 45~55위 경계 구간에서는 단가 가정에 따라 3~5개 종목이 교체될 수 있으므로 지수값을 잠정치로 명시하되, 코스피(+87.79%)·코스닥(-15.47%)·비슷한 주식 50개(-3.50%)·외국인(+17.51%)·기관(+15.34%)과의 상대적 성과 순서와 핵심 결론은 A안과 B안 모두 동일하게 유지됩니다."
+      "final_index_diff_b_minus_a_pt": 116.31,
+      "total_return_diff_b_minus_a_pctp": 11.63,
+      "daily_return_correlation_a_vs_b": 0.99394,
+      "stability_evaluation": "9개 분기 전체 적격 후보군에서 A안과 B안으로 상위 50개를 각각 독립 선정한 결과, 2026 Q4 공통 종목은 47/50개(94.0%)이며 9개 분기 평균 공통 종목 수는 46.3/50개(92.7%)입니다. 전체 기간 누적 수익률은 A안 -14.42%(855.75pt) vs B안 -2.79%(972.06pt)로 수익률 차이는 11.63%p, 일간 수익률 상관계수는 0.99394입니다. 45~55위 경계 구간에서는 단가 가정에 따라 3~5개 종목이 교체될 수 있으므로 지수값을 잠정치로 명시하되, 코스피(+87.79%)·코스닥(-15.47%)·비슷한 주식 50개(-3.50%)·외국인(+17.51%)·기관(+15.34%)과의 상대적 성과 순서와 핵심 결론은 A안과 B안 모두 동일하게 유지됩니다."
     }
   },
   "section4_historical_marcap_verification": {
@@ -2155,14 +2155,14 @@
         "shares_2026_03_08": 166773554,
         "shares_2026_06_30": 171605186,
         "shares_2026_09_30": 172784612,
-        "shares_2026_11_20": 175165419,
+        "shares_2026_11_20": 175570993,
         "share_change_2026_pct": 3.6,
         "detected_corporate_events": "2026.03~09 상장주식수 +3.6% 증가(유상증자/CB·BW 전환 등, 스냅샷 보정 완료)",
         "audited_avg_marcap_36m_eok": 9159.6,
-        "unadjusted_latest_shares_avg_marcap_eok": 9456.6,
-        "marcap_correction_diff_pct": -3.14,
+        "unadjusted_latest_shares_avg_marcap_eok": 9478.5,
+        "marcap_correction_diff_pct": -3.36,
         "audited_intensity_pct": 22.72,
-        "unadjusted_intensity_pct": 22.01,
+        "unadjusted_intensity_pct": 21.95,
         "intensity_band_under_10pct_marcap_error": "20.65% ~ 25.24%",
         "stays_in_top50_if_marcap_plus10pct": true
       },
@@ -2254,16 +2254,16 @@
     },
     "risk_exposure": {
       "ann_volatility_pct": {
-        "gaemi_pure": 39.29,
-        "matched_50": 35.23
+        "gaemi_pure": 39.25,
+        "matched_50": 35.2
       },
       "corr_kospi": {
-        "gaemi_pure": 0.768,
-        "matched_50": 0.7578
+        "gaemi_pure": 0.7679,
+        "matched_50": 0.7577
       },
       "corr_kosdaq": {
         "gaemi_pure": 0.9411,
-        "matched_50": 0.9494
+        "matched_50": 0.9493
       },
       "corr_between_pure_and_matched": 0.9385
     },

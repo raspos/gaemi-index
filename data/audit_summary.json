@@ -1,13 +1,11 @@
 {
-  "listing_revision": "2eb6316ff85b0cf15ffc32c84ed2613f71691861",
-  "listing_date": "2026-12-23",
-  "total_krx_listed": 2882,
-  "kospi_kosdaq_total": 2774,
+  "total_krx_listed": 2883,
+  "kospi_kosdaq_total": 2775,
   "excluded_preferred_or_noncommon": 120,
   "excluded_spac": 68,
   "excluded_reit_fund": 25,
   "excluded_foreign": 22,
-  "active_common_stocks": 2551,
+  "active_common_stocks": 2552,
   "delisted_common_stocks_since_2021": 183,
-  "final_universe_count": 2734
+  "final_universe_count": 2735
 }
