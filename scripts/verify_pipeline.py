@@ -187,7 +187,7 @@ def run_verification():
     check(
         "테스트 I (고점 대비 낙폭 분석 및 기업행동 수정종가 검증)",
         dd_ok,
-        f"기준일={dd_data.get('data_as_of')}, 적격 보통주={len(dd_data.get('stocks', []))}개 (KOSPI 794, KOSDAQ 1644), 순매수 50종목 낙폭 결합 완료, 일별 시계열={len(dd_data.get('timeseries', []))}일"
+        f"기준일={dd_data.get('data_as_of')}, 적격 보통주={len(dd_data.get('stocks', []))}개 (KOSPI {audited['eligible_kospi']}, KOSDAQ {audited['eligible_kosdaq']}), 순매수 50종목 낙폭 결합 완료, 일별 시계열={len(dd_data.get('timeseries', []))}일"
     )
 
     report = {
