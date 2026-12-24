@@ -29,8 +29,13 @@ KRX_CACHE_URL = "https://raw.githubusercontent.com/FinanceData/fdr_krx_data_cach
 BENCHMARK_START = "2021-09-01"
 
 
-def read_krx_cache_csv(path, required_columns, dtype=None):
-    response = requests.get(f"{KRX_CACHE_URL}/{path}", timeout=20)
+def read_krx_cache_csv(path, required_columns, dtype=None, *, revision=None):
+    root = KRX_CACHE_URL
+    if revision is not None:
+        if len(revision) != 40 or any(ch not in "0123456789abcdef" for ch in revision):
+            raise ValueError("invalid KRX cache revision")
+        root = root.replace("/master/data", f"/{revision}/data")
+    response = requests.get(f"{root}/{path}", timeout=20)
     response.raise_for_status()
     # Maintenance pages can return HTTP 200 and a table-shaped body.
     payload = response.content
@@ -58,12 +63,38 @@ def read_market_cap_snapshot(as_of):
     )
 
 
+def listing_descriptions(as_of):
+    """Recover only a blank metadata export from an earlier copy of the SAME session."""
+    path = f"listing/desc/{as_of}.csv"
+    fields = ("Code", "Name", "Market", "Industry", "ListingDate")
+    current = read_krx_cache_csv(path, fields, dtype={"Code": str})
+    if current["ListingDate"].notna().any():
+        return current, None
+    # The closing export on 2026-12-23 lost every listing date. Do not
+    # forward-fill, guess IPO dates or substitute prices from a different file.
+    response = requests.get("https://api.github.com/repos/FinanceData/fdr_krx_data_cache/commits",
+                            params={"path": "data/" + path, "sha": "master", "per_page": 3}, timeout=20)
+    response.raise_for_status()
+    revisions = response.json()
+    if not isinstance(revisions, list) or len(revisions) < 2:
+        raise ValueError(f"no prior KRX listing export for {as_of}")
+    def keys(frame):
+        return frame[["Code", "Name", "Market"]].sort_values("Code").reset_index(drop=True)
+    for item in revisions[1:3]:
+        revision = item["sha"]
+        saved = read_krx_cache_csv(path, fields, dtype={"Code": str}, revision=revision)
+        if saved["ListingDate"].notna().any() and keys(current).equals(keys(saved)):
+            print(f"KRX listing metadata restored from {path} at {revision}")
+            return saved, revision
+    raise ValueError(f"no matching same-day KRX listing export for {as_of}")
+
+
 def build_universe(as_of, *, persist=True):
     print("[1/4] 종목 유니버스 구축 및 필터링 감사 중...")
     df_krx = read_market_cap_snapshot(as_of)
-    df_desc = read_krx_cache_csv(
-        f"listing/desc/{as_of}.csv", ("Code", "Industry", "ListingDate"), dtype={"Code": str}
-    )
+    df_desc, listing_revision = listing_descriptions(as_of)
+    if df_desc["Code"].isna().any() or not df_desc["Code"].is_unique:
+        raise ValueError("invalid KRX listing keys")
     df_del = read_krx_cache_csv(
         f"listing/delisting/{as_of}.csv",
         ("Symbol", "Name", "Market", "SecuGroup", "Kind", "Reason", "Industry",
@@ -162,11 +193,23 @@ def build_universe(as_of, *, persist=True):
         'ToSymbol': ''
     })
 
+    if active_mapped.empty or active_mapped["ListingDate"].isna().any() or (
+            active_mapped["ListingDate"] > pd.Timestamp(as_of)).any():
+        raise ValueError("incomplete or invalid KRX listing dates, keeping verified release")
+    if listing_revision:
+        # Compare original market labels before the index groups KOSDAQ GLOBAL into KOSDAQ.
+        securities = active_common.set_index("Code")
+        ref = df_desc.set_index("Code").loc[securities.index]
+        if (ref["Industry"].isna().any() or
+                not ref["Name"].eq(securities["Name"]).all() or
+                not ref["Market"].eq(securities["Market"]).all()):
+            raise ValueError("recovered KRX listing metadata does not match current securities")
     universe = pd.concat([active_mapped, del_mapped], ignore_index=True)
     # 중복 종목코드 제거 (가장 최근 상장 우선)
     universe = universe.sort_values(['Status', 'Marcap'], ascending=[True, False]).drop_duplicates('Code', keep='first').reset_index(drop=True)
 
     audit_summary = {
+        **({"listing_revision": listing_revision, "listing_date": as_of} if listing_revision else {}),
         "total_krx_listed": int(len(df_krx)),
         "kospi_kosdaq_total": int(len(kk)),
         "excluded_preferred_or_noncommon": int((~kk['is_common_isin'] | ~kk['is_common_code']).sum()),

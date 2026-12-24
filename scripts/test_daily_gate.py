@@ -1,5 +1,7 @@
 import unittest
 from datetime import datetime
+from unittest.mock import patch
+import json
 from daily_gate import guard, KST, WEEKLY, WINDOWS
 
 CRONS = [*WINDOWS, WEEKLY]
@@ -53,6 +55,37 @@ class GateTest(unittest.TestCase):
         self.assertEqual(check(previous=SLOT, mode="", slot="", cron=CRONS[0]), "DUPLICATE_SKIPPED")
         self.assertEqual(check(previous=SLOT, stage="WINDOW_CLOSED"), "daily")
         self.assertEqual(check(manifest=dict(PRIOR, data_as_of="2026-12-15")), "DUPLICATE_SKIPPED")
+
+    def test_only_proven_recovery_clears_an_earlier_failed_run(self):
+        manifest = dict(PRIOR, run_id="19", event="workflow_dispatch", update_mode="daily",
+                        git_commit_sha="a"*40, newly_added_records=1000,
+                        duplicate_primary_keys=0, api_failed_stock_count=0)
+        bundle = {"summary": PRIOR, "manifest": manifest}
+        audit = dict(all_passed=True, total_tests=1, results=[dict(status="PASS")])
+        day = "2026-12-15T"
+        runs = [dict(id=20, event="workflow_dispatch", head_branch="main", created_at=SLOT+"+09:00"),
+                dict(id=19, event="workflow_dispatch", head_branch="main", status="completed",
+                     conclusion="success", path=".github/workflows/update_index.yml", run_attempt=1,
+                     head_sha="a"*40, created_at=day+"10:00+09:00", updated_at=day+"10:07+09:00"),
+                dict(id=18, status="completed", conclusion="failure", updated_at=day+"09:10+09:00")]
+        env = dict(GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_RUN_ID="20", GITHUB_REF="refs/heads/main",
+                   GITHUB_REPOSITORY="raspos/gaemi-index", GITHUB_RUN_ATTEMPT="1", MODE="admin-daily", SLOT=SLOT)
+        def decide(snapshot):
+            with patch("daily_gate.Path.read_bytes", side_effect=[json.dumps(bundle), json.dumps(audit)]):
+                return guard(env, datetime.fromisoformat(SLOT).replace(tzinfo=KST), CRONS,
+                             snapshot, lambda _: dict(total_count=3, workflow_runs=runs))
+        self.assertEqual(decide(manifest), "daily")
+        for invalid in (dict(manifest, run_id="18"), dict(manifest, git_commit_sha="b"*40),
+                        dict(manifest, newly_added_records=0), dict(manifest, status="FAILED")):
+            with self.assertRaises(RuntimeError):
+                decide(invalid)
+        audit["all_passed"] = False
+        with self.assertRaises(RuntimeError):
+            decide(manifest)
+        audit["all_passed"] = True
+        runs[-1]["updated_at"] = day+"10:01+09:00"
+        with self.assertRaises(RuntimeError):
+            decide(manifest)
 
     def test_preserve_native_and_manual(self):
         self.assertEqual(check(mode="", slot="", cron=WEEKLY), "full-audit")

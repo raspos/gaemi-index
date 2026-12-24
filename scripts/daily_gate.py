@@ -30,6 +30,23 @@ def instant(value):
     return dt.astimezone(KST)
 
 
+def verified_recovery(run, manifest):
+    """A green run alone never clears an earlier failure."""
+    if (run.get("event") != "workflow_dispatch" or run.get("head_branch") != "main"
+            or run.get("run_attempt") != 1 or run.get("path") != WORKFLOW
+            or manifest.get("status") != "VERIFIED" or manifest.get("update_mode") != "daily"
+            or manifest.get("event") != run["event"] or str(run["id"]) != manifest.get("run_id")
+            or not run.get("head_sha") or run["head_sha"] != manifest.get("git_commit_sha")
+            or manifest.get("api_failed_stock_count") != 0 or manifest.get("duplicate_primary_keys") != 0
+            or not manifest.get("newly_added_records", 0)):
+        return False
+    bundle = json.loads(Path("docs/data/gaemi_data.json").read_bytes())
+    audit = json.loads(Path("data/verification_report.json").read_bytes())
+    return (bundle.get("manifest") == manifest and bundle["summary"]["data_as_of"] == manifest["data_as_of"]
+            and audit["all_passed"] is True and len(audit["results"]) == audit["total_tests"] > 0
+            and all(t["status"] == "PASS" for t in audit["results"]))
+
+
 def guard(env, now, crons, manifest, api=github):
     event, mode, slot = env["GITHUB_EVENT_NAME"], env.get("MODE", ""), env.get("SLOT", "")
     schedule = env.get("SCHEDULE", "")
@@ -84,13 +101,18 @@ def guard(env, now, crons, manifest, api=github):
     prior = sorted((r for r in runs if r["id"] < rid), key=lambda r: -r["id"])
     if event == "workflow_dispatch":
         require(prior and prior[0]["conclusion"] == "success", "previous run needs review")
+    recovered_at = None
     for r in prior:
         updated = instant(r["updated_at"])
         if updated < midnight:
             continue
-        require(r["status"] == "completed" and r["conclusion"] == "success",
-                "prior run failed or status unknown")
+        require(r["status"] == "completed", "prior run status unknown")
+        if r["conclusion"] == "failure" and recovered_at and updated < recovered_at:
+            continue
+        require(r["conclusion"] == "success", "prior run failed or status unknown")
         if updated < begin:
+            if verified_recovery(r, manifest):
+                recovered_at = instant(r["created_at"])
             continue
         # A previous stale cron can arrive in this slot without touching KRX.
         jobs = api(f"runs/{r['id']}/jobs")["jobs"]
@@ -105,7 +127,7 @@ def guard(env, now, crons, manifest, api=github):
 if __name__ == "__main__":
     active = re.findall(r"""^\s*-\s*cron:\s*['"]([^'"]+)['"]""",
                         Path(WORKFLOW).read_text(encoding="utf-8"), re.M)
-    snapshot = json.loads(Path("data/data_manifest.json").read_bytes()) if os.getenv("MODE") == "admin-daily" else {}
+    snapshot = json.loads(Path("data/data_manifest.json").read_bytes())
     decision = guard(os.environ, datetime.now(KST), active, snapshot)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         key = "mode" if decision in {"daily", "full-audit"} else "skip"

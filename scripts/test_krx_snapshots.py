@@ -51,6 +51,29 @@ class SnapshotTests(unittest.TestCase):
             clock.now.return_value = datetime(2026, 12, 13, 10)
             return source.collect_benchmarks(persist=False)
 
+    def test_blank_metadata_only_recovers_same_day_identical_universe(self):
+        original = pd.DataFrame([dict(Code="0159M0", Name="issuer", Market="KOSDAQ",
+                                      Industry=None, ListingDate=None)])
+        good = original.assign(Industry="food", ListingDate="2026-12-23")
+        revisions = Mock()
+        revisions.json.return_value = [{"sha": "a"*40}, {"sha": "b"*40}]
+        for prior in (good, original, good.assign(Name="other"), good.assign(Market="KOSPI")):
+            with patch.object(source.requests, "get", return_value=revisions), \
+                 patch.object(source, "read_krx_cache_csv", side_effect=[original, prior]) as read:
+                if prior is good:
+                    data, revision = source.listing_descriptions("2026-12-23")
+                    self.assertTrue(data.equals(good))
+                    self.assertEqual(revision, "b"*40)
+                    self.assertEqual(read.call_args.kwargs["revision"], revision)
+                    self.assertEqual(read.call_args.args[0], "listing/desc/2026-12-23.csv")
+                else:
+                    with self.assertRaises(ValueError):
+                        source.listing_descriptions("2026-12-23")
+        with patch.object(source.requests, "get") as api, \
+             patch.object(source, "read_krx_cache_csv", return_value=good):
+            self.assertIsNone(source.listing_descriptions("2026-12-23")[1])
+            api.assert_not_called()
+
     def test_weekend_uses_last_common_trade_not_today(self):
         rows = "2026-12-10,100\n2026-12-11,101"
         self.assertEqual(self.market(rows, rows)["date"].iloc[-1], "2026-12-11")
