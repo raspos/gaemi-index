@@ -274,7 +274,7 @@
     "holding_period_missing_return_days": 0,
     "holding_period_zero_close_days": 0,
     "holding_period_clipping_0_3_to_4_0_hits": 0,
-    "market_wide_clipping_hits_since_2024_09": 55,
+    "market_wide_clipping_hits_since_2024_09": 56,
     "verification_conclusion": "2024-09-30 이후 9개 분기 동안 GAEMI 50 PURE 편입 50종목 중 보유 분기 내 상장폐지·주가 결측·거래정지(종가 0원)·수익배율 클리핑(0.3~4.0배)에 해당한 사례는 모두 0건이어서, 결측치를 0% 수익률(1.0배)로 대체하거나 클리핑하여 발생한 지수값 왜곡은 0.00pt입니다. 거래정지 시에는 KRX 종가가 직전가로 유지되어 수익률 0%가 실제 시장가와 일치하며, 상장폐지 발생 시에는 정리매매 마지막 거래일까지의 일별 가격 하락률(종가/기준가)이 지수에 그대로 반영됩니다."
   },
   "audit_4_4_benchmark_consistency": [
