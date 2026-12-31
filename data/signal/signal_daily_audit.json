@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-29",
- "eligible": 1662,
- "market_cap_source": "FinanceDataReader KRX snapshot (2026-12-29)",
+ "as_of": "2026-12-30",
+ "eligible": 1670,
+ "market_cap_source": "FinanceDataReader KRX snapshot (2026-12-30)",
  "missing_mcap": 30,
  "top_buy_n": 20,
  "verdicts": {
-  "신호 없음": 1406,
-  "상대 우위": 137,
-  "하락 위험": 118,
+  "신호 없음": 1439,
+  "상대 우위": 124,
+  "하락 위험": 106,
   "판단 유보": 1
  }
 }
